@@ -1,0 +1,17 @@
+# Cloudflare Pages: cabeçalhos HTTP
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: SAMEORIGIN
+
+# Fotos não mudam de nome sem mudar de conteúdo: cache longo
+/assets/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# CSS e JS mantêm o mesmo nome a cada versão: o navegador sempre confere
+# se há atualização (evita visitante preso numa versão antiga)
+/css/*
+  Cache-Control: public, max-age=0, must-revalidate
+/js/*
+  Cache-Control: public, max-age=0, must-revalidate

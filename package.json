@@ -1,0 +1,18 @@
+{
+  "name": "ana-paula-ferreira-psicologa",
+  "version": "1.0.0",
+  "description": "Site da psicóloga Ana Paula Ferreira",
+  "private": true,
+  "scripts": {
+    "dev": "tailwindcss -i src/input.css -o css/style.css --watch",
+    "build:css": "tailwindcss -i src/input.css -o css/style.css --minify",
+    "build": "npm run build:css && node scripts/build.mjs",
+    "imagens": "python scripts/imagens.py",
+    "kit": "node scripts/gerar-kit.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "lenis": "^1.3.27",
+    "tailwindcss": "^4.3.5"
+  }
+}

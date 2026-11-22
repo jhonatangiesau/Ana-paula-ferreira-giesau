@@ -1,0 +1,70 @@
+<!doctype html>
+<html class="no-js" lang="pt-BR" data-textura="nenhuma">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de privacidade · Ana Paula Ferreira</title>
+  <meta name="description" content="Como os dados pessoais são tratados neste site, de acordo com a LGPD.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/dados.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="mx-auto flex max-w-[48rem] items-center justify-between px-4 pt-8 sm:px-6">
+    <a class="marca" href="./">
+      <span class="marca__nome" data-dado="auto.nome">Ana Paula</span>
+      <span class="marca__apoio"><span data-dado="profissional.profissao">Psicóloga</span><span data-dado-if="auto.crp" data-dado="auto.crp"></span></span>
+    </a>
+    <a class="link-draw" href="./">← Voltar ao site</a>
+  </header>
+
+  <!-- RASCUNHO: texto geral, revise antes de publicar. -->
+  <main class="mx-auto max-w-[48rem] px-4 pt-16 pb-24 sm:px-6" id="conteudo">
+    <p class="text-xs font-medium tracking-[0.16em] text-rosa-forte uppercase">LGPD · Lei nº 13.709/2018</p>
+    <h1 class="mt-4 text-[clamp(2.25rem,1.6rem+2.6vw,3.5rem)] leading-[1.05] tracking-[-0.035em]"><em>Política</em> de privacidade</h1>
+    <p class="mt-4 text-sm text-muted">Última atualização: novembro de 2026.</p>
+
+    <div class="politica mt-12 space-y-10 text-[1.0625rem] leading-relaxed text-muted">
+      <section>
+        <h2>Quem é responsável pelos dados</h2>
+        <p>Este site pertence a <strong data-dado="profissional.nomeCompleto">Ana Paula Ferreira</strong>, psicóloga<span data-dado-if="auto.crp"> (<span data-dado="auto.crp"></span>)</span>, que é a responsável pelo tratamento dos dados pessoais descritos nesta política.</p>
+      </section>
+
+      <section>
+        <h2>Quais dados este site coleta</h2>
+        <p>O site é apenas informativo: não tem formulários, cadastro, área de login nem ferramentas de rastreamento ou publicidade, e não usa cookies próprios.</p>
+        <p>Como em qualquer site, a empresa de hospedagem (Cloudflare) registra dados técnicos de acesso, como endereço IP e tipo de navegador, para segurança e funcionamento. As fontes de texto são carregadas do Google Fonts, que também recebe o endereço IP do visitante.</p>
+      </section>
+
+      <section>
+        <h2>Quando você entra em contato</h2>
+        <p>Ao clicar em “Marcar primeira sessão”, você é direcionado ao WhatsApp ou a outro canal de sua escolha. As informações que você enviar por lá, como nome, telefone e o motivo do contato, são usadas apenas para responder e organizar o atendimento.</p>
+        <p>Esses dados são tratados com sigilo, conforme a LGPD e o Código de Ética Profissional do Psicólogo, e não são compartilhados com terceiros, exceto quando exigido por lei.</p>
+      </section>
+
+      <section>
+        <h2>Seus direitos</h2>
+        <p>Pela LGPD, você pode, a qualquer momento, pedir para confirmar se seus dados são tratados, acessar, corrigir ou excluir seus dados e revogar o seu consentimento.</p>
+        <p data-dado-if="contato.email">Para isso, escreva para <a class="link" href="#" data-dado="contato.email" data-dado-attr="href:auto.emailLink"></a>.</p>
+      </section>
+
+      <section>
+        <h2>Alterações</h2>
+        <p>Esta política pode ser atualizada. A data no topo da página indica a versão mais recente.</p>
+      </section>
+    </div>
+  </main>
+</body>
+
+</html>

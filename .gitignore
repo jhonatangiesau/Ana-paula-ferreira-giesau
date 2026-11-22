@@ -1,0 +1,14 @@
+# Dependências e build (a Cloudflare Pages gera o dist/ sozinha)
+node_modules/
+dist/
+.cache/
+
+# Configurações locais da máquina / editores (não versionar)
+.claude/
+.idea/
+.vscode/
+.mcp.json
+
+# Sistema
+.DS_Store
+Thumbs.db

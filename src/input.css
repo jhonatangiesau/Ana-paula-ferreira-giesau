@@ -1,0 +1,1681 @@
+/* ==========================================================================
+   Ana Paula Ferreira · Psicóloga: fonte do CSS (Tailwind v4)
+   NÃO edite css/style.css: ele é gerado a partir deste arquivo.
+     npm run dev    → gera e fica observando mudanças
+     npm run build  → gera minificado + grava os dados (pasta dist/)
+   ========================================================================== */
+@import "tailwindcss" source(none);
+
+/* Fonte do logo (nome). ATENÇÃO: Hiragenda tem licença "Free For Personal
+   Use" — para publicar o site é preciso licença comercial do autor
+   (ver assets/fonts/hiragenda-LICENCA.txt). Para trocar por uma fonte livre,
+   mude --font-marca no @theme (ex.: "Allison", do Google Fonts). */
+@font-face {
+  font-family: "Hiragenda";
+  src: url("../assets/fonts/hiragenda.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Só lê as classes destes arquivos (mantém o CSS final mínimo) */
+@source "../index.html";
+@source "../404.html";
+@source "../js/main.js";
+@source "../privacidade.html";
+
+/* --------------------------------------------------------------------------
+   TOKENS
+   -------------------------------------------------------------------------- */
+@theme {
+  /* Breakpoints do briefing: 480 / 768 / 1100 (+ 1280 para telas largas) */
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 68.75rem;
+  --breakpoint-xl: 80rem;
+
+  /* Paleta: branco + rosa avermelhado pastel */
+  --color-bg: #FFFFFF;
+  --color-surface: #F6F1EC;   /* off-white quente: seções alternadas */
+  --color-surface-2: #ECE4DD; /* bordas suaves */
+  --color-ink: #1F1A17;       /* texto principal (17:1) */
+  --color-muted: #5E5550;     /* texto secundário (7,3:1) */
+  --color-rosa: #EBA6A3;       /* botões (texto escuro sobre ele: 8,6:1) */
+  --color-rosa-forte: #B04D52; /* onda do hover, links e foco (5,2:1) */
+  --color-rosa-texto: #C8686B; /* destaque em títulos grandes (3,7:1, AA para texto grande) */
+  --color-argila: #C9A493;    /* só decorativo, nunca texto */
+  --color-dark: #211C1A;      /* seções escuras */
+  --color-on-dark-muted: #BDB3AD; /* texto secundário sobre o escuro (8,2:1) */
+
+  /* Tipografia */
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Cormorant", "Cormorant Garamond", Georgia, serif;
+  --font-marca: "Hiragenda", "Allison", "Segoe Script", cursive; /* logo */
+
+  --text-display: clamp(2.5rem, 1.55rem + 3.9vw, 4.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.04em;
+
+  /* Movimento */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   BASE
+   -------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg font-sans text-[1.0625rem] leading-[1.65] text-ink antialiased;
+  }
+
+  /* Textura do fundo: pontilhado (padrão) ou linhas, escolhida em
+     js/dados.js → site.textura. Feita só com gradientes CSS (0 bytes de
+     imagem). Fica atrás do conteúdo e some suavemente em direção ao rodapé
+     da tela, para não brigar com o texto. */
+  :root,
+  [data-textura="pontos"] {
+    --textura: radial-gradient(circle at center, rgb(176 77 82 / 0.22) 1px, transparent 1.5px);
+    --textura-tamanho: 22px 22px;
+  }
+
+  [data-textura="linhas"] {
+    --textura:
+      repeating-linear-gradient(90deg, rgb(31 26 23 / 0.055) 0 1px, transparent 1px 100%);
+    --textura-tamanho: 7.5rem 100%;
+  }
+
+  [data-textura="nenhuma"] {
+    --textura: none;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--textura);
+    background-size: var(--textura-tamanho);
+    background-position: center top;
+    -webkit-mask-image: radial-gradient(ellipse 110% 85% at 50% 0%, #000 25%, transparent 85%);
+    mask-image: radial-gradient(ellipse 110% 85% at 50% 0%, #000 25%, transparent 85%);
+  }
+
+  h1, h2, h3 {
+    @apply font-normal text-balance;
+  }
+
+  /* Trecho em destaque dos títulos: serifa itálica, como na referência */
+  h1 em, h2 em, h3 em {
+    @apply font-serif font-normal italic;
+    font-size: 1.12em;
+    letter-spacing: -0.02em;
+    line-height: 0.9;
+  }
+
+  ::selection {
+    @apply bg-argila text-ink;
+  }
+
+  :focus-visible {
+    @apply rounded-[4px] outline-2 outline-offset-[3px] outline-rosa-forte;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  /* Rolagem suave (Lenis): o JS controla a suavidade, então a do CSS sai */
+  html.lenis,
+  html.lenis body { height: auto; }
+  html.lenis { scroll-behavior: auto; }
+  .lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+  .lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+}
+
+/* --------------------------------------------------------------------------
+   COMPONENTES
+   -------------------------------------------------------------------------- */
+@layer components {
+
+  /* ---- Botão principal ----
+     Pílula rosa pastel com uma bolinha rosa forte + seta à direita.
+     No hover: a bolinha se expande e preenche o botão, a seta gira de ↗ para →
+     e o texto "rola" para cima, trocando por uma cópia branca. */
+  .btn-flow {
+    @apply relative isolate inline-flex min-h-12 items-center gap-4 overflow-hidden rounded-full bg-rosa
+           py-1.5 pr-1.5 pl-6 text-[0.9375rem] font-medium whitespace-nowrap text-ink no-underline;
+  }
+
+  /* Rolagem do texto: a cópia branca é um text-shadow 1.6em abaixo */
+  .btn-flow__label {
+    position: relative;
+    z-index: 1;
+    display: block;
+    height: 1.25em;
+    overflow: hidden;
+    line-height: 1.25;
+  }
+
+  .btn-flow__text {
+    display: block;
+    text-shadow: 0 1.6em 0 var(--btn-texto-hover, #FFFFFF);
+    transition: transform 0.55s var(--ease-soft);
+  }
+
+  /* Bolinha com a seta */
+  .btn-flow__dot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    color: var(--btn-seta, #FFFFFF);
+  }
+
+  /* O círculo que cresce e preenche o botão */
+  .btn-flow__dot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 999px;
+    background-color: var(--btn-circulo, var(--color-rosa-forte));
+    transition: transform 0.7s var(--ease-soft);
+  }
+
+  .btn-flow__dot svg {
+    width: 1rem;
+    height: 1rem;
+    transform: rotate(-45deg);
+    transition: transform 0.55s var(--ease-soft);
+  }
+
+  .btn-flow:hover .btn-flow__dot::before,
+  .btn-flow:focus-visible .btn-flow__dot::before {
+    transform: scale(18);
+  }
+
+  .btn-flow:hover .btn-flow__text,
+  .btn-flow:focus-visible .btn-flow__text {
+    transform: translateY(-1.6em);
+  }
+
+  .btn-flow:hover .btn-flow__dot svg,
+  .btn-flow:focus-visible .btn-flow__dot svg {
+    transform: rotate(0deg);
+  }
+
+  .btn-flow:active {
+    transform: translateY(1px);
+  }
+
+  /* Versão compacta para o header */
+  .btn-flow--sm {
+    @apply min-h-10 gap-3 py-1 pr-1 pl-4 text-sm;
+  }
+
+  .btn-flow--sm .btn-flow__dot {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .btn-flow--sm .btn-flow__dot svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  /* ---- Link de texto com sublinhado que se desenha no hover ---- */
+  .link-draw {
+    @apply relative inline-flex min-h-12 items-center text-[0.9375rem] font-medium text-ink no-underline;
+  }
+
+  .link-draw::before,
+  .link-draw::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.7rem;
+    height: 1px;
+    background-color: currentColor;
+  }
+
+  .link-draw::before {
+    opacity: 0.2; /* linha base discreta: indica que é clicável */
+  }
+
+  .link-draw::after {
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease-soft);
+  }
+
+  .link-draw:hover::after,
+  .link-draw:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* ---- Header: barra que vira pílula flutuante ao rolar ---- */
+  .header-bar {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 82rem;
+    height: 4.5rem;
+    padding-inline: 1rem;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background-color: transparent;
+    -webkit-backdrop-filter: blur(0px) saturate(100%);
+    backdrop-filter: blur(0px) saturate(100%);
+    transition:
+      max-width 0.75s var(--ease-soft),
+      margin 0.75s var(--ease-soft),
+      height 0.75s var(--ease-soft),
+      padding 0.75s var(--ease-soft),
+      border-radius 0.75s var(--ease-soft),
+      background-color 0.6s ease,
+      border-color 0.6s ease,
+      box-shadow 0.75s var(--ease-soft),
+      -webkit-backdrop-filter 0.6s ease,
+      backdrop-filter 0.6s ease;
+  }
+
+  @media (min-width: 30rem) { .header-bar { padding-inline: 1.5rem; } }
+  @media (min-width: 48rem) { .header-bar { padding-inline: 2rem; height: 5rem; } }
+  @media (min-width: 68.75rem) { .header-bar { padding-inline: 2.5rem; } }
+
+  .is-floating .header-bar {
+    max-width: min(64rem, calc(100% - 1rem));
+    height: 3.75rem;
+    margin-top: 0.5rem;
+    padding-inline: 1.25rem 0.5rem;
+    border-color: rgb(31 26 23 / 0.08);
+    border-radius: 2rem; /* raio real (não 999px): o arredondamento anima de forma gradual */
+    background-color: rgb(255 255 255 / 0.82);
+    box-shadow: 0 12px 32px -14px rgb(31 26 23 / 0.28);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+  }
+
+  @media (min-width: 48rem) {
+    .is-floating .header-bar {
+      max-width: min(64rem, calc(100% - 2rem));
+      margin-top: 0.875rem;
+      padding-inline: 1.75rem 0.5rem;
+    }
+  }
+
+  /* ---- Logo: nome em fonte de assinatura + profissão/CRP ao lado ----
+     Nome compacto (espaço entre palavras reduzido) e, à direita, separado por
+     uma linha fina, "Psicóloga" e o CRP em duas linhas pequenas. Tamanhos
+     pensados para caber na barra do topo e na pílula flutuante. */
+  .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .marca__nome {
+    font-family: var(--font-marca);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    word-spacing: -0.28em; /* aproxima "Ana" de "Paula" */
+    white-space: nowrap;
+    padding-top: 0.12em;   /* o traço inicial não encosta no topo */
+  }
+
+  .marca__apoio {
+    display: flex;
+    flex-direction: column;
+    padding-left: 0.6rem;
+    border-left: 1px solid var(--color-surface-2);
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 48rem) {
+    .marca__nome { font-size: 1.75rem; }
+  }
+
+  /* Versão do rodapé (fundo escuro, um pouco maior) */
+  .marca--rodape { color: #FFFFFF; gap: 0.85rem; }
+  .marca--rodape .marca__nome { font-size: 2.25rem; }
+  .marca--rodape .marca__apoio {
+    padding-left: 0.85rem;
+    border-left-color: rgb(255 255 255 / 0.18);
+    font-size: 0.8125rem;
+    color: var(--color-on-dark-muted);
+  }
+
+  /* ---- Menu desktop ----
+     Entrada em sequência ao carregar + pílula rosa que desliza por trás do
+     link sob o mouse (ou da seção atual). A pílula é posicionada pelo JS. */
+  .nav-lista {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .nav-link {
+    @apply relative block px-0.5 py-2 text-sm text-ink no-underline transition-colors duration-300;
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    @apply text-rosa-forte;
+  }
+
+  .nav-indicador {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    z-index: -1;
+    height: 2.25rem;
+    margin-top: -1.125rem;
+    border-radius: 999px;
+    background-color: rgb(235 166 163 / 0.22);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 0.55s var(--ease-soft),
+      width 0.55s var(--ease-soft),
+      opacity 0.35s ease;
+  }
+
+  .nav-indicador.is-visivel { opacity: 1; }
+
+  /* Entrada da barra e dos links ao carregar a página */
+  .header-bar { animation: barra-entra 0.9s var(--ease-soft) both; }
+
+  .nav-lista > li { animation: link-entra 0.7s var(--ease-soft) both; }
+  .nav-lista > li:nth-child(1) { animation-delay: 0.25s; }
+  .nav-lista > li:nth-child(2) { animation-delay: 0.32s; }
+  .nav-lista > li:nth-child(3) { animation-delay: 0.39s; }
+  .nav-lista > li:nth-child(4) { animation-delay: 0.46s; }
+  .nav-lista > li:nth-child(5) { animation-delay: 0.53s; }
+
+  @keyframes barra-entra {
+    from { opacity: 0; transform: translateY(-1.25rem); }
+  }
+
+  @keyframes link-entra {
+    from { opacity: 0; transform: translateY(-0.6rem); }
+  }
+
+  /* Hambúrguer: duas linhas que viram X */
+  .nav-toggle__bar {
+    position: absolute;
+    width: 1.375rem;
+    height: 1.5px;
+    border-radius: 2px;
+    background-color: currentColor;
+    transition: transform 0.4s var(--ease-soft);
+  }
+
+  .nav-toggle__bar:nth-of-type(2) { transform: translateY(-4px); }
+  .nav-toggle__bar:nth-of-type(3) { transform: translateY(4px); }
+  [aria-expanded="true"] > .nav-toggle__bar:nth-of-type(2) { transform: rotate(45deg); }
+  [aria-expanded="true"] > .nav-toggle__bar:nth-of-type(3) { transform: rotate(-45deg); }
+
+  /* ---- Painel do menu mobile ----
+     Abre como um círculo que se expande a partir do botão ☰ (canto superior
+     direito); os links sobem em cascata, numerados. Fica fora da barra para o
+     blur não prendê-lo. */
+  .menu-panel {
+    --origem: calc(100% - 2.6rem) 2.25rem;
+    clip-path: circle(0% at var(--origem));
+    visibility: hidden;
+    transition:
+      clip-path 0.45s cubic-bezier(0.55, 0, 0.75, 0.2),
+      visibility 0s linear 0.45s;
+  }
+
+  @media (min-width: 30rem) { .menu-panel { --origem: calc(100% - 3.1rem) 2.25rem; } }
+  @media (min-width: 48rem) { .menu-panel { --origem: calc(100% - 3.6rem) 2.5rem; } }
+
+  .menu-panel.is-open {
+    clip-path: circle(150% at var(--origem));
+    visibility: visible;
+    transition:
+      clip-path 0.9s var(--ease-soft),
+      visibility 0s;
+  }
+
+  .menu-panel__lista { counter-reset: menu; }
+
+  .menu-panel__lista > li {
+    counter-increment: menu;
+    opacity: 0;
+    transform: translateY(1.75rem);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .menu-panel.is-open .menu-panel__lista > li {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.6s ease calc(0.22s + var(--i, 0) * 0.07s),
+      transform 0.8s var(--ease-soft) calc(0.22s + var(--i, 0) * 0.07s);
+  }
+
+  .menu-panel__lista > li:nth-child(1) { --i: 0; }
+  .menu-panel__lista > li:nth-child(2) { --i: 1; }
+  .menu-panel__lista > li:nth-child(3) { --i: 2; }
+  .menu-panel__lista > li:nth-child(4) { --i: 3; }
+  .menu-panel__lista > li:nth-child(5) { --i: 4; }
+
+  .menu-panel__link {
+    @apply flex items-baseline gap-4 border-b border-surface-2 py-4 font-serif text-[2rem] leading-tight text-ink no-underline
+           transition-[color,padding] duration-300 hover:pl-2 hover:text-rosa-forte;
+  }
+
+  /* Numeração discreta antes de cada link: 01, 02… */
+  .menu-panel__link::before {
+    content: counter(menu, decimal-leading-zero);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--color-rosa-forte);
+  }
+
+  .menu-panel__rodape {
+    opacity: 0;
+    transform: translateY(1rem);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .menu-panel.is-open .menu-panel__rodape {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.6s ease 0.55s, transform 0.8s var(--ease-soft) 0.55s;
+  }
+
+  html.is-menu-open {
+    overflow: hidden;
+  }
+
+  /* ---- Hero: cartão único de modalidade, metade sobre a foto, metade
+     sobre o fundo da página (vidro claro + sombra suave) ---- */
+  .modal-card {
+    @apply rounded-2xl border border-white/70 bg-white/85 p-2 text-ink;
+    box-shadow: 0 24px 48px -20px rgb(31 26 23 / 0.35), 0 2px 6px rgb(31 26 23 / 0.06);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+  }
+
+  .modal-card__item {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 no-underline transition-colors duration-300 hover:bg-rosa/20;
+  }
+
+  .modal-card__icon {
+    @apply grid size-9 shrink-0 place-items-center rounded-full bg-rosa/35 text-rosa-forte;
+  }
+
+  /* ---- Faixa animada com o símbolo Ψ ----
+     Duas cópias da lista lado a lado; a trilha anda 50% e recomeça sem
+     emenda. Pausa no hover e no botão de pausar. */
+  .faixa__janela {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+
+  .faixa__trilha {
+    display: flex;
+    width: max-content;
+    animation: faixa-corre 48s linear infinite;
+  }
+
+  .faixa:hover .faixa__trilha,
+  .faixa.is-paused .faixa__trilha {
+    animation-play-state: paused;
+  }
+
+  .faixa__grupo {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .faixa__item {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 0.75rem + 1.2vw, 1.75rem);
+    padding-right: clamp(1rem, 0.75rem + 1.2vw, 1.75rem);
+    white-space: nowrap;
+  }
+
+  .faixa__texto {
+    font-size: clamp(1.0625rem, 0.95rem + 0.55vw, 1.4375rem);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  /* Ritmo editorial: itens alternados em serifa itálica */
+  .faixa__item:nth-of-type(even) .faixa__texto {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  /* Ψ em rosa, "respirando" devagar */
+  .faixa__psi {
+    width: clamp(0.875rem, 0.8rem + 0.35vw, 1.125rem);
+    height: auto;
+    flex-shrink: 0;
+    color: var(--color-rosa);
+    animation: psi-respira 5s ease-in-out infinite;
+  }
+
+  .faixa__item:nth-of-type(even) .faixa__psi {
+    animation-delay: -2.5s;
+  }
+
+  @keyframes faixa-corre {
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes psi-respira {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+    50%      { transform: scale(1.12) rotate(-6deg); opacity: 1; }
+  }
+
+  .faixa__pausa {
+    @apply absolute top-1/2 right-3 grid size-8 -translate-y-1/2 place-items-center rounded-full border border-white/20
+           bg-dark/70 text-white transition-colors duration-300 hover:bg-white/15 md:right-5;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .faixa__icone-play { display: none; }
+  .faixa.is-paused .faixa__icone-play { display: block; }
+  .faixa.is-paused .faixa__icone-pausa { display: none; }
+
+  /* ---- Ícones animados (Sobre mim) ----
+     Os traços se desenham quando o bloco entra na tela ([data-anima] recebe
+     .is-visible via JS), um ícone de cada vez (--atraso). No hover, o ícone
+     dá um leve salto e inclina. Usa transições (não loops), então também
+     roda com "movimento reduzido". Sem JS, os ícones aparecem prontos. */
+  .info-icone__circulo {
+    @apply grid size-14 place-items-center rounded-full bg-rosa/25 text-rosa-forte;
+    transition:
+      background-color 0.4s var(--ease-soft),
+      color 0.4s var(--ease-soft),
+      transform 0.5s var(--ease-soft);
+  }
+
+  .info-icone__circulo svg {
+    width: 1.625rem;
+    height: 1.625rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.5s var(--ease-soft);
+  }
+
+  /* O traço é controlado no <svg> e herdado pelos caminhos (inclusive os
+     ícones via <use>, que exigem pathLength="1" no <symbol>) */
+  .info-icone__circulo svg {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .js [data-anima] .info-icone__circulo svg {
+    stroke-dashoffset: 1;
+    transition:
+      stroke-dashoffset 1.4s var(--ease-soft) var(--atraso, 0ms),
+      transform 0.5s var(--ease-soft);
+  }
+
+  .js [data-anima].is-visible .info-icone__circulo svg {
+    stroke-dashoffset: 0;
+  }
+
+  /* O círculo de fundo surge junto, crescendo de leve */
+  .js [data-anima] .info-icone__circulo {
+    transform: scale(0.6);
+    opacity: 0;
+    transition:
+      background-color 0.4s var(--ease-soft),
+      color 0.4s var(--ease-soft),
+      opacity 0.6s var(--ease-soft) var(--atraso, 0ms),
+      transform 0.8s var(--ease-soft) var(--atraso, 0ms);
+  }
+
+  .js [data-anima].is-visible .info-icone__circulo {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  .info-icone:hover .info-icone__circulo,
+  .js [data-anima].is-visible .info-icone:hover .info-icone__circulo {
+    background-color: var(--color-rosa);
+    color: var(--color-ink);
+    transform: translateY(-4px) scale(1);
+    transition-delay: 0ms;
+  }
+
+  .info-icone:hover .info-icone__circulo svg {
+    transform: rotate(-8deg) scale(1.06);
+  }
+
+  /* ---- Cards dos temas (Como posso ajudar) ---- */
+  .tema-card {
+    @apply relative flex flex-col rounded-[1.75rem] bg-rosa/12 p-7 md:p-8;
+    counter-increment: tema;
+    transition:
+      background-color 0.4s var(--ease-soft),
+      transform 0.6s var(--ease-soft),
+      opacity 0.7s var(--ease-soft);
+  }
+
+  .temas {
+    counter-reset: tema;
+  }
+
+  /* Numeração discreta no canto: 01, 02, 03… */
+  .tema-card::after {
+    content: counter(tema, decimal-leading-zero);
+    position: absolute;
+    top: 1.75rem;
+    right: 1.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--color-muted);
+  }
+
+  .tema-card:hover {
+    background-color: rgb(235 166 163 / 0.24);
+    transform: translateY(-4px);
+  }
+
+  /* Entrada em sequência: cards sobem de leve e o ícone se desenha */
+  .temas > li:nth-of-type(1) { --atraso: 0ms; }
+  .temas > li:nth-of-type(2) { --atraso: 120ms; }
+  .temas > li:nth-of-type(3) { --atraso: 240ms; }
+  .temas > li:nth-of-type(4) { --atraso: 360ms; }
+  .temas > li:nth-of-type(5) { --atraso: 480ms; }
+  .temas > li:nth-of-type(6) { --atraso: 600ms; }
+  .temas > li:nth-of-type(n+7) { --atraso: 720ms; }
+
+  .js .temas[data-anima] .tema-card {
+    opacity: 0;
+    transform: translateY(calc(var(--dir, 1) * 1.25rem));
+    transition-delay: 0ms, var(--atraso), var(--atraso);
+  }
+
+  .js .temas[data-anima].is-visible .tema-card {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js .temas[data-anima].is-visible .tema-card:hover {
+    transform: translateY(-4px);
+    transition-delay: 0ms;
+  }
+
+  /* ==== "Atendimento": fundo branco com luzes suaves + cards ligados por luz + foto ==== */
+
+  /* Fundo: luzes rosa flutuando (e seguindo o mouse via --mx/--my) + Ψ gigante */
+  /* Card fixo na tela enquanto as etapas avançam (posição definida pelo JS) */
+  .painel.is-fixado {
+    position: sticky;
+    top: var(--fixar-topo, 6rem);
+  }
+
+  /* Card grande da seção: linho → rosé, com brilho interno sutil */
+  .painel {
+    position: relative;
+    background:
+      radial-gradient(120% 80% at 0% 0%, rgb(255 255 255 / 0.85), transparent 55%),
+      linear-gradient(155deg, #FBF5F1 0%, #F7ECE7 50%, #F2E2DC 100%);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.7),
+      0 30px 60px -40px rgb(176 77 82 / 0.35);
+  }
+
+  .painel__fundo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .painel__luz {
+    position: absolute;
+    width: min(40rem, 120vw);
+    aspect-ratio: 1;
+    transform: translate3d(calc(var(--mx, 0) * 50px), calc(var(--my, 0) * 50px), 0);
+    transition: transform 1.4s var(--ease-soft);
+  }
+
+  .painel__luz span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgb(235 166 163 / 0.22), rgb(235 166 163 / 0.08) 40%, transparent 66%);
+    animation: luz-flutua 18s ease-in-out infinite alternate;
+  }
+
+  .painel__luz--1 { top: -16rem; left: -12rem; }
+
+  .painel__luz--2 {
+    right: -14rem;
+    bottom: -18rem;
+    transform: translate3d(calc(var(--mx, 0) * -70px), calc(var(--my, 0) * -70px), 0);
+  }
+
+  .painel__luz--2 span { animation-delay: -9s; animation-direction: alternate-reverse; }
+
+  @keyframes luz-flutua {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(7rem, 4rem) scale(1.18); }
+    100% { transform: translate(-4rem, 7rem) scale(0.94); }
+  }
+
+  .painel__psi {
+    position: absolute;
+    top: 3rem;
+    right: -5rem;
+    width: 18rem;
+    height: auto;
+    color: rgb(255 255 255 / 0.7);
+    animation: psi-gira 90s linear infinite;
+  }
+
+  @media (min-width: 68.75rem) {
+    .painel__psi { top: 50%; right: -6rem; width: 30rem; margin-top: -18rem; }
+  }
+
+  @keyframes psi-gira {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Entrada em sequência dos elementos do painel */
+  .js [data-anima] .painel__entra {
+    opacity: 0;
+    transform: translateY(calc(var(--dir, 1) * 1.25rem));
+    transition:
+      opacity 0.8s ease var(--atraso, 0ms),
+      transform 0.9s var(--ease-soft) var(--atraso, 0ms);
+  }
+
+  .js [data-anima].is-visible .painel__entra {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ---- Etapas: títulos compactos que abrem/fecham com a rolagem ----
+     Só a etapa atual fica aberta (texto visível); as outras mostram apenas o
+     título. Uma trilha de luz liga os nós. Clicar no título também abre. */
+  .passos-lista {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: passo;
+  }
+
+  .passo-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    counter-increment: passo;
+  }
+
+  @media (min-width: 48rem) {
+    .passo-item { gap: 1.25rem; }
+  }
+
+  /* Nó na trilha */
+  .passo-item__no {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+    margin-top: 0.625rem;
+    border: 1px solid var(--color-surface-2);
+    border-radius: 999px;
+    background-color: #FFFFFF;
+    color: var(--color-muted);
+    transition:
+      background-color 0.5s var(--ease-soft),
+      color 0.5s var(--ease-soft),
+      border-color 0.5s var(--ease-soft),
+      box-shadow 0.5s var(--ease-soft);
+  }
+
+  .passo-item__no svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1s var(--ease-soft) 0.1s;
+  }
+
+  .passo-item__no::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border: 1px solid var(--color-rosa);
+    border-radius: 999px;
+    opacity: 0;
+  }
+
+  /* Card */
+  .passo-item__card {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid rgb(255 255 255 / 0.9);
+    border-radius: 1.25rem;
+    background-color: rgb(255 255 255 / 0.6);
+    box-shadow: 0 10px 28px -24px rgb(31 26 23 / 0.3);
+    transition:
+      background-color 0.5s var(--ease-soft),
+      border-color 0.5s var(--ease-soft),
+      box-shadow 0.5s var(--ease-soft);
+  }
+
+  /* Cabeçalho clicável: etapa + título + seta */
+  .passo-item__topo {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.25rem;
+    text-align: left;
+  }
+
+  @media (min-width: 48rem) {
+    .passo-item__topo { padding: 1rem 1.5rem; }
+  }
+
+  .passo-item__etapa {
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    color: var(--color-muted);
+    text-transform: uppercase;
+    transition: color 0.5s var(--ease-soft);
+  }
+
+  .passo-item__etapa::before {
+    content: "Etapa " counter(passo, decimal-leading-zero);
+  }
+
+  .passo-item__titulo {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 1.1875rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    transition: color 0.4s var(--ease-soft);
+  }
+
+  @media (min-width: 48rem) {
+    .passo-item__titulo { font-size: 1.3125rem; }
+  }
+
+  .passo-item__topo:hover .passo-item__titulo { color: var(--color-rosa-forte); }
+
+  /* Seta (chevron) que gira ao abrir */
+  .passo-item__seta {
+    position: relative;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background-color: rgb(235 166 163 / 0.18);
+    transition: transform 0.5s var(--ease-soft), background-color 0.4s var(--ease-soft);
+  }
+
+  .passo-item__seta::before {
+    content: "";
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 1.5px solid var(--color-rosa-forte);
+    border-bottom: 1.5px solid var(--color-rosa-forte);
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  /* Corpo que abre/fecha (altura animada) */
+  .passo-item__corpo {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+
+  .passo-item__interno {
+    min-height: 0;
+    overflow: hidden;
+    padding: 0 1.25rem;
+  }
+
+  @media (min-width: 48rem) {
+    .passo-item__interno { padding: 0 1.5rem; }
+  }
+
+  .passo-item__interno > :last-child { margin-bottom: 1.25rem; }
+
+  .js .passo-item__corpo {
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.6s var(--ease-soft);
+  }
+
+  .js .passo-item__interno > * {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+    transition: opacity 0.35s ease, transform 0.5s var(--ease-soft);
+  }
+
+  /* Foto dentro da etapa (só celular/tablet) */
+  .passo-item__foto {
+    position: relative;
+    aspect-ratio: 2 / 1;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    border-radius: 0.875rem;
+    background-color: #8E9196;
+  }
+
+  .passo-item__foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Estado apagado (só com JS) */
+  .js .passo-item:not(.is-aceso) .passo-item__no svg { stroke-dashoffset: 1; }
+
+  /* Etapa já alcançada: nó aceso */
+  .passo-item.is-aceso .passo-item__no {
+    border-color: transparent;
+    background-color: var(--color-rosa);
+    color: var(--color-ink);
+    box-shadow: 0 0 22px rgb(235 166 163 / 0.55);
+  }
+
+  .passo-item.is-aceso .passo-item__etapa { color: var(--color-rosa-forte); }
+
+  /* Etapa atual: aberta e em destaque */
+  .passo-item.is-atual .passo-item__no::after { animation: pulso 2.4s ease-out infinite; }
+
+  .passo-item.is-atual .passo-item__card {
+    border-color: rgb(235 166 163 / 0.6);
+    background-color: #FFFFFF;
+    box-shadow: 0 24px 50px -28px rgb(176 77 82 / 0.38);
+  }
+
+  .passo-item.is-atual .passo-item__seta {
+    background-color: var(--color-rosa);
+    transform: rotate(180deg);
+  }
+
+  .js .passo-item.is-atual .passo-item__corpo { grid-template-rows: 1fr; }
+
+  .js .passo-item.is-atual .passo-item__interno > * {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.15s;
+  }
+
+  @keyframes pulso {
+    0%   { transform: scale(0.92); opacity: 0.7; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+
+  /* Trilha de luz */
+  .trilha {
+    position: absolute;
+    width: 2px;
+    border-radius: 2px;
+    background-color: rgb(31 26 23 / 0.1);
+    pointer-events: none;
+  }
+
+  .trilha__luz {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgb(235 166 163 / 0.4), var(--color-rosa) 55%, var(--color-rosa-forte));
+    box-shadow: 0 0 12px rgb(235 166 163 / 0.7);
+    transform: scaleY(var(--progresso, 0));
+    transform-origin: center top;
+  }
+
+  /* Ponto de luz que viaja na ponta da trilha */
+  .trilha__ponta {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 0.625rem;
+    height: 0.625rem;
+    margin: -0.3125rem 0 0 -0.3125rem;
+    border-radius: 999px;
+    background-color: var(--color-rosa-forte);
+    box-shadow:
+      0 0 0 4px rgb(235 166 163 / 0.45),
+      0 0 18px 6px rgb(235 166 163 / 0.8),
+      0 0 40px 12px rgb(235 166 163 / 0.45);
+    transform: translateY(calc(var(--progresso, 0) * var(--comprimento, 0px)));
+    opacity: var(--ponta-visivel, 0);
+    transition: opacity 0.4s ease;
+  }
+
+  /* Foto fixa à direita (desktop) */
+  .passos-midia__quadro {
+    position: relative;
+    height: min(64svh, 32rem);
+    overflow: hidden;
+    border-radius: 2rem;
+    background-color: #8E9196;
+  }
+
+  .passos-midia__foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.08);
+    transition: opacity 0.9s var(--ease-soft), transform 1.6s var(--ease-soft);
+  }
+
+  .passos-midia__foto.is-ativa img {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Escurece a base para a legenda */
+  .passos-midia__quadro::after {
+    content: "";
+    position: absolute;
+    inset: 55% 0 0;
+    background: linear-gradient(to bottom, transparent, rgb(20 16 14 / 0.6));
+    pointer-events: none;
+  }
+
+  /* Barrinhas de progresso (estilo stories) */
+  .passos-midia__segmentos {
+    position: absolute;
+    top: 1.25rem;
+    inset-inline: 1.25rem;
+    z-index: 2;
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .passos-midia__segmentos span {
+    position: relative;
+    flex: 1;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 3px;
+    background-color: rgb(255 255 255 / 0.3);
+  }
+
+  .passos-midia__segmentos span::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #FFFFFF;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s var(--ease-soft);
+  }
+
+  .passos-midia__segmentos span.is-cheio::after {
+    transform: scaleX(1);
+  }
+
+  /* Legenda: "02 · Primeira sessão" */
+  .passos-midia__legenda {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    z-index: 2;
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    color: #FFFFFF;
+    font-size: 1.0625rem;
+  }
+
+  .passos-midia__legenda span:first-child {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-style: italic;
+    color: var(--color-rosa);
+  }
+
+  /* Informações práticas em "pílulas" de vidro */
+  .chip {
+    @apply inline-flex items-center gap-2.5 rounded-full border border-white bg-white/85 px-4 py-2.5 text-sm text-ink
+           transition-colors duration-300 hover:border-rosa;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .chip__rotulo {
+    @apply text-[0.6875rem] font-medium tracking-[0.14em] text-rosa-forte uppercase;
+  }
+
+  /* ---- Acordeão de dúvidas ----
+     Abre/fecha com animação de altura (grid-template-rows 0fr → 1fr).
+     Sem JS, todas as respostas ficam visíveis. */
+  .faq {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-surface-2);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--color-surface-2);
+    transition: opacity 0.7s var(--ease-soft), transform 0.8s var(--ease-soft);
+  }
+
+  .faq-item__botao {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.5rem;
+    text-align: left;
+    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+    transition: color 0.3s var(--ease-soft);
+  }
+
+  .faq-item__botao:hover,
+  .faq-item.is-aberto .faq-item__botao {
+    color: var(--color-rosa-forte);
+  }
+
+  /* "+" que gira e vira "×" */
+  .faq-item__icone {
+    position: relative;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    border: 1px solid var(--color-surface-2);
+    border-radius: 999px;
+    color: var(--color-ink);
+    transition:
+      background-color 0.4s var(--ease-soft),
+      border-color 0.4s var(--ease-soft),
+      transform 0.5s var(--ease-soft);
+  }
+
+  .faq-item__icone::before,
+  .faq-item__icone::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.875rem;
+    height: 1.5px;
+    margin: -0.75px 0 0 -0.4375rem;
+    border-radius: 2px;
+    background-color: currentColor;
+  }
+
+  .faq-item__icone::after { transform: rotate(90deg); }
+
+  .faq-item__botao:hover .faq-item__icone {
+    border-color: var(--color-rosa);
+  }
+
+  .faq-item.is-aberto .faq-item__icone {
+    border-color: transparent;
+    background-color: var(--color-rosa);
+    transform: rotate(135deg);
+  }
+
+  .faq-item__painel {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+
+  .faq-item__conteudo {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .faq-item__conteudo p {
+    max-width: 40rem;
+    padding: 0 3.5rem 1.75rem 0;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+
+  .js .faq-item__painel {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.55s var(--ease-soft), visibility 0s linear 0.55s;
+  }
+
+  .js .faq-item.is-aberto .faq-item__painel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows 0.55s var(--ease-soft), visibility 0s;
+  }
+
+  .js .faq-item__conteudo p {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    transition: opacity 0.4s ease, transform 0.5s var(--ease-soft);
+  }
+
+  .js .faq-item.is-aberto .faq-item__conteudo p {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.12s;
+  }
+
+  /* Entrada em sequência ao rolar até a lista */
+  .faq > li:nth-of-type(2) { --atraso: 60ms; }
+  .faq > li:nth-of-type(3) { --atraso: 120ms; }
+  .faq > li:nth-of-type(4) { --atraso: 180ms; }
+  .faq > li:nth-of-type(5) { --atraso: 240ms; }
+  .faq > li:nth-of-type(6) { --atraso: 300ms; }
+  .faq > li:nth-of-type(n+7) { --atraso: 360ms; }
+
+  .js .faq[data-anima] .faq-item {
+    opacity: 0;
+    transform: translateY(calc(var(--dir, 1) * 1rem));
+    transition-delay: var(--atraso, 0ms);
+  }
+
+  .js .faq[data-anima].is-visible .faq-item {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Variante clara do botão (sobre fundo rosa forte) */
+  .btn-flow--claro {
+    background-color: #FFFFFF;
+    color: var(--color-ink);
+  }
+
+  /* Variante escura do botão: o círculo branco cresce */
+  .btn-flow--escuro {
+    --btn-circulo: #FFFFFF;
+    --btn-seta: var(--color-ink);
+    --btn-texto-hover: var(--color-ink);
+    background-color: var(--color-ink);
+    color: #FFFFFF;
+  }
+
+  /* ---- CTA final ---- */
+  .cta {
+    background:
+      radial-gradient(90% 120% at 100% 0%, rgb(235 166 163 / 0.55), transparent 60%),
+      radial-gradient(80% 100% at 0% 100%, rgb(110 40 46 / 0.55), transparent 60%),
+      linear-gradient(135deg, #B85A5E 0%, #A6464C 55%, #8E3A40 100%);
+  }
+
+  .cta__psi {
+    position: absolute;
+    z-index: -1;
+    width: clamp(7rem, 4rem + 14vw, 17rem);
+    height: auto;
+    fill: none;
+    stroke: rgb(255 255 255 / 0.28);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .cta__psi--1 { left: -1.5rem; bottom: -2rem; transform: rotate(-12deg); }
+  .cta__psi--2 { top: -2.5rem; right: -1.5rem; transform: rotate(14deg); }
+
+  @media (max-width: 47.99rem) {
+    .cta__psi--1 { left: -2.5rem; bottom: -3rem; }
+    .cta__psi--2 { top: -3rem; right: -2.5rem; }
+  }
+
+  /* Os Ψ se desenham quando o bloco entra na tela; depois flutuam devagar */
+  .js .cta[data-anima] .cta__psi {
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 2.4s var(--ease-soft) 0.2s;
+  }
+
+  .js .cta[data-anima].is-visible .cta__psi { stroke-dashoffset: 0; }
+
+  .cta__psi--1 { animation: cta-flutua-1 9s ease-in-out infinite alternate; }
+  .cta__psi--2 { animation: cta-flutua-2 11s ease-in-out infinite alternate; }
+
+  @keyframes cta-flutua-1 {
+    to { transform: rotate(-4deg) translateY(-1rem); }
+  }
+
+  @keyframes cta-flutua-2 {
+    to { transform: rotate(6deg) translateY(1rem); }
+  }
+
+  .js .cta[data-anima] .cta__entra {
+    opacity: 0;
+    transform: translateY(calc(var(--dir, 1) * 1.25rem));
+    transition:
+      opacity 0.8s ease var(--atraso, 0ms),
+      transform 0.9s var(--ease-soft) var(--atraso, 0ms);
+  }
+
+  .js .cta[data-anima].is-visible .cta__entra {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ---- Rodapé ---- */
+  .rodape__titulo {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    color: var(--color-rosa);
+    text-transform: uppercase;
+  }
+
+  .rodape__link {
+    position: relative;
+    color: var(--color-on-dark-muted);
+    text-decoration: none;
+    transition: color 0.3s var(--ease-soft);
+  }
+
+  .rodape__link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease-soft);
+  }
+
+  .rodape__link:hover {
+    color: #FFFFFF;
+  }
+
+  .rodape__link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Ícones das redes: círculo que enche de rosa no hover */
+  .rede {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: 999px;
+    color: #FFFFFF;
+    transition:
+      background-color 0.35s var(--ease-soft),
+      border-color 0.35s var(--ease-soft),
+      color 0.35s var(--ease-soft),
+      transform 0.45s var(--ease-soft);
+  }
+
+  .rede svg { width: 1.125rem; height: 1.125rem; }
+
+  .rede:hover {
+    border-color: transparent;
+    background-color: var(--color-rosa);
+    color: var(--color-ink);
+    transform: translateY(-3px);
+  }
+
+  /* ---- Página de política de privacidade ---- */
+  .politica h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.375rem;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+
+  .politica p + p { margin-top: 0.75rem; }
+
+  .politica strong { font-weight: 500; color: var(--color-ink); }
+
+  .link {
+    color: var(--color-rosa-forte);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* ---- Selo giratório (Sobre mim): texto circular em volta do Ψ ---- */
+  .selo {
+    border-radius: 999px;
+    filter: drop-shadow(0 14px 24px rgb(31 26 23 / 0.16));
+  }
+
+  .selo__texto {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    animation: selo-gira 30s linear infinite;
+  }
+
+  @keyframes selo-gira {
+    to { transform: rotate(360deg); }
+  }
+
+  /* ---- Revelação suave de blocos ao rolar (.revela + data-anima) ---- */
+  .js .revela[data-anima] {
+    opacity: 0;
+    transform: translateY(calc(var(--dir, 1) * 1.5rem));
+    transition:
+      opacity 0.9s ease var(--atraso, 0ms),
+      transform 1s var(--ease-soft) var(--atraso, 0ms);
+  }
+
+  .js .revela[data-anima].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ---- Botão flutuante de WhatsApp ----
+     Surge (escala + fade) depois da primeira dobra; no hover desliza um
+     rótulo "Fale comigo"; um anel pulsa de tempos em tempos. */
+  .wpp-flutuante {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(1rem) scale(0.85);
+    transition:
+      opacity 0.5s var(--ease-soft),
+      transform 0.6s var(--ease-soft),
+      visibility 0s linear 0.6s;
+  }
+
+  @media (min-width: 48rem) {
+    .wpp-flutuante { right: 1.5rem; bottom: 1.5rem; }
+  }
+
+  .wpp-flutuante.is-visivel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.5s var(--ease-soft),
+      transform 0.6s var(--ease-soft),
+      visibility 0s;
+  }
+
+  /* Some com o menu mobile aberto */
+  html.is-menu-open .wpp-flutuante {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .wpp-flutuante__icone {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 999px;
+    background-color: var(--color-rosa-forte);
+    color: #FFFFFF;
+    box-shadow: 0 14px 30px -10px rgb(176 77 82 / 0.6);
+    transition: transform 0.45s var(--ease-soft), background-color 0.3s ease;
+  }
+
+  .wpp-flutuante__icone svg { width: 1.6rem; height: 1.6rem; }
+
+  .wpp-flutuante__icone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--color-rosa-forte);
+    border-radius: 999px;
+    opacity: 0;
+    animation: wpp-pulso 3.2s ease-out 2s infinite;
+  }
+
+  @keyframes wpp-pulso {
+    0%   { transform: scale(1); opacity: 0.6; }
+    60%, 100% { transform: scale(1.6); opacity: 0; }
+  }
+
+  .wpp-flutuante__rotulo {
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    background-color: #FFFFFF;
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: 0 10px 24px -12px rgb(31 26 23 / 0.35);
+    opacity: 0;
+    transform: translateX(0.75rem);
+    transition: opacity 0.35s var(--ease-soft), transform 0.45s var(--ease-soft);
+    pointer-events: none;
+  }
+
+  .wpp-flutuante:hover .wpp-flutuante__icone,
+  .wpp-flutuante:focus-visible .wpp-flutuante__icone {
+    transform: scale(1.08) rotate(-8deg);
+    background-color: var(--color-rosa-forte);
+  }
+
+  .wpp-flutuante:hover .wpp-flutuante__rotulo,
+  .wpp-flutuante:focus-visible .wpp-flutuante__rotulo {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Sem JavaScript: sem hambúrguer, botão de agendar sempre visível */
+  .no-js [data-nav-toggle] { display: none; }
+  .no-js .header-cta { display: inline-flex; }
+
+  /* Pular para o conteúdo */
+  .skip-link {
+    @apply absolute top-4 left-4 z-[100] -translate-y-[200%] rounded-full bg-rosa-forte px-5 py-3 font-medium text-white
+           no-underline transition-transform focus:translate-y-0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MOVIMENTO REDUZIDO
+   -------------------------------------------------------------------------- */
+/* Com "movimento reduzido" ativo no sistema (ex.: Windows › Acessibilidade ›
+   Efeitos visuais › Efeitos de animação desligado), cortamos movimentos
+   grandes ou contínuos, mas mantemos as microinterações curtas de hover
+   (onda subindo, sublinhado), que não causam desconforto. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  /* Sem animações em loop (a crista da onda fica parada) */
+  *, *::before, *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* A barra do topo mantém a transição para a pílula flutuante e o painel
+     mobile mantém a abertura em círculo (respostas à própria rolagem/toque). */
+
+  /* A faixa continua, mas bem mais lenta (e com botão de pausar) */
+  .faixa__trilha {
+    animation: faixa-corre 140s linear infinite !important;
+  }
+
+  /* O selo gira, mas bem devagar */
+  .selo__texto {
+    animation: selo-gira 90s linear infinite !important;
+  }
+
+  /* Fundo do painel "Atendimento": bem mais lento */
+  .painel__luz span {
+    animation: luz-flutua 50s ease-in-out infinite alternate !important;
+  }
+
+  .painel__psi {
+    animation: psi-gira 240s linear infinite !important;
+  }
+}
