@@ -30,15 +30,15 @@
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#7CCDB0">
+  <meta name="theme-color" content="#0E7259">
 
   <!-- Liga as animações antes da primeira pintura (evita piscar) -->
   <script>document.documentElement.classList.replace('no-js', 'js')</script>
 
-  <!-- Fontes: DM Sans (texto e títulos) + Cormorant (itálico de destaque e marca) -->
+  <!-- Fontes: EB Garamond (títulos) + Lora (textos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Lora:wght@400;500&display=swap">
 
   <link rel="preload" href="assets/fonts/hiragenda.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -197,7 +197,7 @@
     </section>
 
     <!-- ============================ FAIXA ANIMADA (Ψ) ============================ -->
-    <section class="faixa relative overflow-hidden bg-verde py-4 text-ink md:py-5" aria-label="Sobre o atendimento" data-faixa>
+    <section class="faixa relative overflow-hidden bg-verde-forte py-4 text-white md:py-5" aria-label="Sobre o atendimento" data-faixa>
       <div class="faixa__janela">
         <div class="faixa__trilha">
           <ul class="faixa__grupo" role="list" data-dado-lista="faixa.itens"><template>
@@ -217,8 +217,8 @@
     </section>
 
     <!-- =============================== SOBRE MIM =============================== -->
-    <section class="pt-20 pb-14 md:pt-28 md:pb-20 lg:pt-32 lg:pb-24" id="sobre" aria-labelledby="sobre-titulo">
-      <div class="mx-auto grid max-w-[82rem] gap-10 px-4 sm:px-6 md:px-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-8 lg:px-10 xl:gap-x-20">
+    <section class="pt-24 pb-20 md:pt-28 md:pb-20 lg:pt-32 lg:pb-24" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="mx-auto grid max-w-[82rem] gap-12 px-5 sm:px-6 md:px-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-8 lg:px-10 xl:gap-x-20">
 
         <!-- Rótulo + título -->
         <header class="revela lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:self-end" data-anima>
@@ -226,7 +226,7 @@
             <svg class="h-4 w-3.5" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><use href="#psi"/></svg>
             <span data-dado="sobre.rotulo">Sobre mim</span>
           </p>
-          <h2 class="mt-4 text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)] leading-[1.04] tracking-[-0.035em]" id="sobre-titulo" data-palavras>
+          <h2 class="mt-4 text-[clamp(2.375rem,1.7rem+2.7vw,4rem)] leading-[1.04] tracking-[-0.02em]" id="sobre-titulo" data-palavras>
             <em data-dado="sobre.tituloDestaque">Prazer,</em> <span data-dado="sobre.titulo">eu sou a Ana Paula</span>
           </h2>
         </header>
@@ -256,7 +256,7 @@
               <circle cx="60" cy="60" r="59" fill="#FFFFFF"/>
               <g class="selo__texto">
                 <path id="selo-circulo" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" fill="none"/>
-                <text font-size="7.4" font-weight="500" fill="#16302A" font-family="DM Sans, sans-serif">
+                <text font-size="7.4" font-weight="500" fill="#16302A" font-family="Lora, serif">
                   <textPath href="#selo-circulo" textLength="280" lengthAdjust="spacing" data-dado="auto.selo">PSICOLOGIA HISTÓRICO-CULTURAL • ADOLESCENTES E ADULTOS • </textPath>
                 </text>
               </g>
@@ -272,30 +272,30 @@
           </template></div>
 
           <!-- Informações com ícones que se desenham ao aparecer na tela -->
-          <dl class="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-6" data-anima>
-            <div class="info-icone" style="--atraso: 0ms" data-dado-if="profissional.abordagem">
+          <dl class="mini-cards mt-12" data-anima>
+            <div class="info-icone mini-card" style="--atraso: 0ms" data-dado-if="profissional.abordagem">
               <span class="info-icone__circulo" aria-hidden="true">
                 <!-- Broto: desenvolvimento humano -->
                 <svg viewBox="0 0 24 24"><path pathLength="1" d="M12 21v-9"/><path pathLength="1" d="M12 13c0-4-3-6.5-7-6.5 0 4 3 6.5 7 6.5Z"/><path pathLength="1" d="M12 11c0-3.5 2.6-5.5 6-5.5 0 3.5-2.6 5.5-6 5.5Z"/><path pathLength="1" d="M7.5 21h9"/></svg>
               </span>
-              <dt class="mt-4 text-[0.6875rem] font-medium tracking-[0.14em] text-muted uppercase">Abordagem</dt>
-              <dd class="mt-1 text-[0.9375rem] font-medium leading-snug" data-dado="profissional.abordagem"></dd>
+              <dt class="mini-card__rotulo">Abordagem</dt>
+              <dd class="mini-card__valor" data-dado="profissional.abordagem"></dd>
             </div>
-            <div class="info-icone" style="--atraso: 180ms" data-dado-if="profissional.publico">
+            <div class="info-icone mini-card" style="--atraso: 180ms" data-dado-if="profissional.publico">
               <span class="info-icone__circulo" aria-hidden="true">
                 <!-- Duas pessoas: adolescentes e adultos -->
                 <svg viewBox="0 0 24 24"><path pathLength="1" d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path pathLength="1" d="M2.5 20c.6-3.6 3.2-6 6.5-6s5.9 2.4 6.5 6"/><path pathLength="1" d="M16.5 11.5a2.75 2.75 0 1 0 0-5.5"/><path pathLength="1" d="M18 14.5c2 .7 3.2 2.7 3.5 5.5"/></svg>
               </span>
-              <dt class="mt-4 text-[0.6875rem] font-medium tracking-[0.14em] text-muted uppercase">Atendo</dt>
-              <dd class="mt-1 text-[0.9375rem] font-medium leading-snug" data-dado="profissional.publico"></dd>
+              <dt class="mini-card__rotulo">Atendo</dt>
+              <dd class="mini-card__valor" data-dado="profissional.publico"></dd>
             </div>
-            <div class="info-icone" style="--atraso: 360ms" data-dado-if="auto.formacaoTexto">
+            <div class="info-icone mini-card" style="--atraso: 360ms" data-dado-if="auto.formacaoTexto">
               <span class="info-icone__circulo" aria-hidden="true">
                 <!-- Capelo: formação -->
                 <svg viewBox="0 0 24 24"><path pathLength="1" d="M12 4.5 2 9.5l10 5 10-5-10-5Z"/><path pathLength="1" d="M6 11.5v4.5c1.6 1.6 3.8 2.5 6 2.5s4.4-.9 6-2.5v-4.5"/><path pathLength="1" d="M22 9.5v5"/></svg>
               </span>
-              <dt class="mt-4 text-[0.6875rem] font-medium tracking-[0.14em] text-muted uppercase">Formação</dt>
-              <dd class="mt-1 text-[0.9375rem] font-medium leading-snug" data-dado="auto.formacaoTexto"></dd>
+              <dt class="mini-card__rotulo">Formação</dt>
+              <dd class="mini-card__valor" data-dado="auto.formacaoTexto"></dd>
             </div>
           </dl>
 
@@ -303,7 +303,7 @@
             <li>{{item}}</li>
           </template></ul>
 
-          <p class="mt-4 text-sm text-muted" data-dado-if="auto.crp">
+          <p class="mt-6 text-sm text-muted" data-dado-if="auto.crp">
             Registro profissional: <span class="font-medium text-ink" data-dado="auto.crp"></span>
           </p>
         </div>
@@ -315,7 +315,7 @@
     <!-- Órbita: você no centro; relações, contexto e história em volta.
          O anel acende conforme o cartão correspondente passa pela tela. -->
     <section class="px-2 pb-2 md:px-4 md:pb-4" id="abordagem" aria-labelledby="abordagem-titulo">
-      <div class="abordagem mx-auto max-w-[84rem] rounded-[2rem] md:rounded-[2.75rem]" data-orbita>
+      <div class="abordagem mx-auto max-w-[84rem] rounded-[2rem] text-white md:rounded-[2.75rem]" data-orbita>
         <div class="mx-auto max-w-[76rem] px-5 py-16 sm:px-8 md:px-12 md:py-24 lg:px-14">
 
           <header class="revela grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12" data-anima>
@@ -324,7 +324,7 @@
                 <svg class="h-4 w-3.5" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><use href="#psi"/></svg>
                 <span data-dado="abordagem.rotulo">Minha abordagem</span>
               </p>
-              <h2 class="mt-4 text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)] leading-[1.04] tracking-[-0.035em]" id="abordagem-titulo" data-palavras>
+              <h2 class="mt-4 text-[clamp(2.375rem,1.7rem+2.7vw,4rem)] leading-[1.04] tracking-[-0.02em]" id="abordagem-titulo" data-palavras>
                 <em data-dado="abordagem.tituloDestaque">Ninguém se entende</em> <span data-dado="abordagem.titulo">fora da própria história</span>
               </h2>
             </div>
@@ -409,7 +409,7 @@
                 <svg class="h-4 w-3.5" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><use href="#psi"/></svg>
                 <span data-dado="processo.rotulo">Atendimento</span>
               </p>
-              <h2 class="mt-4 text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)] leading-[1.04] tracking-[-0.035em]" id="atendimento-titulo" data-palavras>
+              <h2 class="mt-4 text-[clamp(2.375rem,1.7rem+2.7vw,4rem)] leading-[1.04] tracking-[-0.02em]" id="atendimento-titulo" data-palavras>
                 <em data-dado="processo.tituloDestaque">Como funciona</em> <span data-dado="processo.titulo">o atendimento</span>
               </h2>
             </header>
@@ -478,8 +478,8 @@
     </section>
 
     <!-- ================================ DÚVIDAS ================================ -->
-    <section class="py-20 md:py-28 lg:py-32" id="duvidas" aria-labelledby="duvidas-titulo">
-      <div class="mx-auto grid max-w-[82rem] gap-12 px-4 sm:px-6 md:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10">
+    <section class="py-24 md:py-28 lg:py-32" id="duvidas" aria-labelledby="duvidas-titulo">
+      <div class="mx-auto grid max-w-[82rem] gap-12 px-5 sm:px-6 md:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10">
 
         <!-- Coluna fixa: título + cartão de ajuda -->
         <aside class="revela lg:sticky lg:top-28 lg:col-span-4 lg:self-start" data-anima>
@@ -487,18 +487,18 @@
             <svg class="h-4 w-3.5" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><use href="#psi"/></svg>
             <span data-dado="duvidas.rotulo">Dúvidas</span>
           </p>
-          <h2 class="mt-4 text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)] leading-[1.04] tracking-[-0.035em]" id="duvidas-titulo" data-palavras>
+          <h2 class="mt-4 text-[clamp(2.375rem,1.7rem+2.7vw,4rem)] leading-[1.04] tracking-[-0.02em]" id="duvidas-titulo" data-palavras>
             <em data-dado="duvidas.tituloDestaque">Perguntas</em> <span data-dado="duvidas.titulo">frequentes</span>
           </h2>
           <p class="mt-6 max-w-[24rem] text-[1.0625rem] leading-relaxed text-muted" data-dado="duvidas.texto">
             Algumas dúvidas comuns de quem está pensando em começar a terapia.
           </p>
 
-          <div class="mt-10 hidden max-w-[24rem] rounded-[1.75rem] bg-[#DDF3E9] p-7 lg:block">
+          <div class="mt-10 hidden max-w-[24rem] rounded-[1.75rem] bg-[#E4F0EA] p-7 lg:block">
             <span class="grid size-11 place-items-center rounded-full bg-white text-verde-forte" aria-hidden="true">
               <svg class="h-5 w-4" viewBox="0 0 40 48" focusable="false"><use href="#psi"/></svg>
             </span>
-            <p class="mt-5 text-xl leading-snug tracking-[-0.02em]" data-dado="duvidas.ajudaTitulo">Ficou com alguma dúvida?</p>
+            <p class="mt-5 font-serif text-[1.625rem] leading-tight" data-dado="duvidas.ajudaTitulo">Ficou com alguma dúvida?</p>
             <p class="mt-2 text-[0.9375rem] text-muted" data-dado="duvidas.ajudaTexto">Me mande uma mensagem.</p>
             <a class="link-draw mt-3" href="#contato" data-dado="duvidas.ajudaLink" data-dado-attr="href:auto.agendarLink">Falar comigo</a>
           </div>
@@ -521,8 +521,8 @@
           </template></ul>
 
           <!-- No celular, o cartão de ajuda vem depois das perguntas -->
-          <div class="mt-10 rounded-[1.75rem] bg-[#DDF3E9] p-7 lg:hidden">
-            <p class="text-xl leading-snug tracking-[-0.02em]" data-dado="duvidas.ajudaTitulo">Ficou com alguma dúvida?</p>
+          <div class="mt-10 rounded-[1.75rem] bg-[#E4F0EA] p-7 lg:hidden">
+            <p class="font-serif text-[1.625rem] leading-tight" data-dado="duvidas.ajudaTitulo">Ficou com alguma dúvida?</p>
             <p class="mt-2 text-[0.9375rem] text-muted" data-dado="duvidas.ajudaTexto">Me mande uma mensagem.</p>
             <a class="link-draw mt-3" href="#contato" data-dado="duvidas.ajudaLink" data-dado-attr="href:auto.agendarLink">Falar comigo</a>
           </div>
@@ -553,7 +553,7 @@
           <svg class="h-4 w-3.5" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><use href="#psi"/></svg>
           <span data-dado="ctaFinal.rotulo">Vamos conversar?</span>
         </p>
-        <h2 class="cta__entra mx-auto mt-5 max-w-[15ch] text-[clamp(2.5rem,1.55rem+3.9vw,4.75rem)] leading-[1.02] tracking-[-0.04em]"
+        <h2 class="cta__entra mx-auto mt-5 max-w-[18ch] text-[clamp(2.5rem,1.6rem+3.6vw,4.75rem)] leading-[1.02] tracking-[-0.02em]"
             style="--atraso: 100ms" id="contato-titulo" data-palavras>
           <em data-dado="ctaFinal.tituloDestaque">O primeiro passo</em> <span data-dado="ctaFinal.titulo">pode ser uma conversa</span>
         </h2>
