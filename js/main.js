@@ -190,7 +190,9 @@
       const moverPara = (link) => {
         if (!link || !link.offsetWidth) { pilula.classList.remove('is-visivel'); return; }
         pilula.style.width = `${link.offsetWidth + folga * 2}px`;
-        pilula.style.transform = `translateX(${link.offsetLeft - folga}px)`;
+        // (offsetLeft não serve: a animação dos <li> os torna referência de posição)
+        const x = link.getBoundingClientRect().left - listaDesktop.getBoundingClientRect().left;
+        pilula.style.transform = `translateX(${x - folga}px)`;
         pilula.classList.add('is-visivel');
       };
       atualizarPilula = () => moverPara(sobMouse || listaDesktop.querySelector('.nav-link.is-active'));
@@ -284,6 +286,126 @@
   };
 
   /* ========================================================================
+     4a. TÍTULOS E TEXTOS: divide em palavras para animar uma a uma
+     ======================================================================== */
+  const dividir = (raiz, classe) => {
+    const palavras = [];
+    const andar = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+    const nos = [];
+    while (andar.nextNode()) if (andar.currentNode.data.trim()) nos.push(andar.currentNode);
+    nos.forEach((no) => {
+      const partes = no.data.split(/(\s+)/).map((parte) => {
+        if (!parte.trim()) return document.createTextNode(parte);
+        const span = document.createElement('span');
+        span.className = classe;
+        span.textContent = parte;
+        span.style.setProperty('--n', palavras.length);
+        palavras.push(span);
+        return span;
+      });
+      no.replaceWith(...partes);
+    });
+    return palavras;
+  };
+
+  const iniciarTextos = () => {
+    document.querySelectorAll('[data-palavras]').forEach((titulo) => {
+      dividir(titulo, 'palavra');
+      titulo.classList.add('is-dividido');
+    });
+  };
+
+  /* ========================================================================
+     4c. EFEITOS LIGADOS À ROLAGEM: progresso da leitura, profundidade das
+         fotos, texto que acende e órbita da abordagem
+     ======================================================================== */
+  const iniciarEfeitosDeRolagem = () => {
+    const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const progresso = document.querySelector('[data-progresso]');
+    const camadas = menosMovimento ? [] : [...document.querySelectorAll('[data-parallax]')]
+      .map((el) => ({ el, caixa: el.closest('.hero__quadro, .duo'), forca: Number(el.dataset.parallax) }));
+    const textos = menosMovimento ? [] : [...document.querySelectorAll('[data-acende]')]
+      .map((el) => ({ el, palavras: dividir(el, 'palavra-luz') }));
+
+    const orbita = document.querySelector('[data-orbita]');
+    const cartoes = orbita ? [...orbita.querySelectorAll('.orbita-cartao')] : [];
+    const aneis = orbita ? [...orbita.querySelectorAll('[data-orbita-anel]')] : [];
+    const desktop = window.matchMedia('(min-width: 1100px)');
+    let ativo = -1;
+    const acender = (i) => {
+      if (i === ativo) return;
+      ativo = i;
+      cartoes.forEach((c, n) => c.classList.toggle('is-ativo', n === i));
+      aneis.forEach((a) => a.classList.toggle('is-ativo', Number(a.dataset.orbitaAnel) === i));
+    };
+    // Passar o mouse num cartão também acende o anel
+    cartoes.forEach((c, i) => c.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') acender(i); }));
+
+    const atualizar = () => {
+      const vh = window.innerHeight;
+      const total = document.documentElement.scrollHeight - vh;
+      if (progresso) progresso.style.setProperty('--lido', total > 0 ? Math.min(1, window.scrollY / total).toFixed(4) : 0);
+
+      camadas.forEach(({ el, caixa, forca }) => {
+        const r = caixa.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        // Hero: parte de zero no topo da página. Demais: zero no centro da tela.
+        const desvio = caixa.classList.contains('hero__quadro') ? window.scrollY : vh / 2 - (r.top + r.height / 2);
+        el.style.setProperty('--py', `${(desvio * forca).toFixed(1)}px`);
+      });
+
+      textos.forEach(({ el, palavras }) => {
+        const r = el.getBoundingClientRect();
+        if (r.top > vh * 1.1) return;
+        const p = (vh * 0.88 - r.top) / (r.height + vh * 0.22);
+        palavras.forEach((w, i) => w.classList.toggle('is-acesa', i / palavras.length < p));
+      });
+
+      if (cartoes.length) {
+        const r = orbita.getBoundingClientRect();
+        if (r.top < vh && r.bottom > 0) {
+          const foco = vh * (desktop.matches ? 0.5 : 0.68);
+          let melhor = 0;
+          let menor = Infinity;
+          cartoes.forEach((c, i) => {
+            const b = c.getBoundingClientRect();
+            const d = Math.abs(b.top + b.height / 2 - foco);
+            if (d < menor) { menor = d; melhor = i; }
+          });
+          acender(melhor);
+        }
+      }
+    };
+
+    let agendado = false;
+    const agendar = () => {
+      if (agendado) return;
+      agendado = true;
+      requestAnimationFrame(() => { agendado = false; atualizar(); });
+    };
+    window.addEventListener('scroll', agendar, { passive: true });
+    window.addEventListener('resize', agendar);
+    window.addEventListener('load', agendar);
+    atualizar();
+  };
+
+  /* Botões principais: leve atração na direção do mouse */
+  const iniciarBotoes = () => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
+    document.querySelectorAll('.btn-flow').forEach((botao) => {
+      botao.addEventListener('pointermove', (e) => {
+        const r = botao.getBoundingClientRect();
+        botao.style.setProperty('--ix', `${((e.clientX - r.left - r.width / 2) * 0.12).toFixed(1)}px`);
+        botao.style.setProperty('--iy', `${((e.clientY - r.top - r.height / 2) * 0.2).toFixed(1)}px`);
+      });
+      botao.addEventListener('pointerleave', () => {
+        botao.style.setProperty('--ix', '0px');
+        botao.style.setProperty('--iy', '0px');
+      });
+    });
+  };
+
+  /* ========================================================================
      4b. ROLAGEM SUAVE (Lenis) + links internos com transição suave
      ======================================================================== */
   const suavizar = (t) => (t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2); // easeInOutQuart
@@ -317,7 +439,7 @@
       requestAnimationFrame(passo);
     });
 
-    // Links internos (#sobre, #ajuda…): desliza até a seção em vez de saltar
+    // Links internos (#sobre, #abordagem…): desliza até a seção em vez de saltar
     document.addEventListener('click', (e) => {
       const link = e.target.closest('a[href^="#"]');
       if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
@@ -534,11 +656,14 @@
     const botao = document.querySelector('[data-wpp]');
     if (!botao || botao.hidden) return;
     const hero = document.getElementById('inicio');
+    const contato = document.getElementById('contato');
     let agendado = false;
     const atualizar = () => {
       agendado = false;
       const limite = hero ? hero.offsetHeight * 0.6 : 400;
-      botao.classList.toggle('is-visivel', window.scrollY > limite);
+      // Na chamada final já existe um botão: o flutuante sai para não cobrir o texto
+      const naChamada = contato && contato.getBoundingClientRect().top < window.innerHeight * 0.75;
+      botao.classList.toggle('is-visivel', window.scrollY > limite && !naChamada);
     };
     window.addEventListener('scroll', () => {
       if (!agendado) { agendado = true; requestAnimationFrame(atualizar); }
@@ -547,6 +672,7 @@
   };
 
   preencherDados();
+  iniciarTextos();
   iniciarRolagemSuave();
   iniciarFaq();
   iniciarWhatsappFlutuante();
@@ -554,4 +680,6 @@
   iniciarFaixa();
   iniciarAnimacoes();
   iniciarPassos();
+  iniciarEfeitosDeRolagem();
+  iniciarBotoes();
 })();

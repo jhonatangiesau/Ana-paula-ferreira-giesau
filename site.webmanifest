@@ -8,6 +8,6 @@
   ],
   "start_url": "/",
   "display": "browser",
-  "background_color": "#FFFFFF",
-  "theme_color": "#FFFFFF"
+  "background_color": "#F9F5EC",
+  "theme_color": "#5F83AF"
 }

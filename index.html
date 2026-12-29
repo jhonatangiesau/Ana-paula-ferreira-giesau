@@ -30,7 +30,10 @@
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#5F83AF">
+
+  <!-- Liga as animações antes da primeira pintura (evita piscar) -->
+  <script>document.documentElement.classList.replace('no-js', 'js')</script>
 
   <!-- Fontes: DM Sans (texto e títulos) + Cormorant (itálico de destaque e marca) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,32 +65,6 @@
       </g>
     </symbol>
 
-    <!-- Ícones dos temas ("Como posso ajudar"): traço fino, desenháveis (pathLength=1) -->
-    <symbol id="icone-ansiedade" viewBox="0 0 24 24">
-      <path pathLength="1" d="M3 9h11a3 3 0 1 0-3-3"/><path pathLength="1" d="M3 13h15a3 3 0 1 1-3 3"/><path pathLength="1" d="M3 17h6"/>
-    </symbol>
-    <symbol id="icone-tristeza" viewBox="0 0 24 24">
-      <path pathLength="1" d="M7 15a4 4 0 1 1 1.2-7.8A5 5 0 0 1 18 9a3 3 0 0 1 0 6H7Z"/><path pathLength="1" d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5"/>
-    </symbol>
-    <symbol id="icone-estresse" viewBox="0 0 24 24">
-      <path pathLength="1" d="M3 8.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7Z"/><path pathLength="1" d="M21.5 10.5v3"/><path pathLength="1" d="M6.5 10v4"/>
-    </symbol>
-    <symbol id="icone-luto" viewBox="0 0 24 24">
-      <path pathLength="1" d="M20 4C11 4 5 9 5 16c0 1.4.3 2.6.8 3.6C14 19 20 13 20 4Z"/><path pathLength="1" d="M4 21c3-5 6.5-8.5 11-12"/>
-    </symbol>
-    <symbol id="icone-autoestima" viewBox="0 0 24 24">
-      <path pathLength="1" d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/>
-    </symbol>
-    <symbol id="icone-relacionamentos" viewBox="0 0 24 24">
-      <path pathLength="1" d="M9 16.5a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/><path pathLength="1" d="M15 17.5a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/>
-    </symbol>
-    <symbol id="icone-familia" viewBox="0 0 24 24">
-      <path pathLength="1" d="M3.5 11 12 4l8.5 7"/><path pathLength="1" d="M5.5 9.5V20h13V9.5"/><path pathLength="1" d="M12 17.5s-3-1.8-3-4a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2.2-3 4-3 4Z"/>
-    </symbol>
-    <symbol id="icone-adolescencia" viewBox="0 0 24 24">
-      <path pathLength="1" d="M12 3.5l2.4 5 5.4.6-4 3.7 1.1 5.4L12 15.5l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6 2.4-5Z"/>
-    </symbol>
-
     <!-- Ícones dos passos ("Atendimento") -->
     <symbol id="icone-mensagem" viewBox="0 0 24 24">
       <path pathLength="1" d="M4 5.5h16v10.5H10l-6 4.5v-15Z"/><path pathLength="1" d="M8 9.5h8M8 12.5h5"/>
@@ -102,7 +79,8 @@
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <!-- ================================ HEADER ================================ -->
-  <header class="fixed inset-x-0 top-0 z-50" data-header>
+  <header class="topo fixed inset-x-0 top-0 z-50" data-header>
+    <span class="topo__progresso" aria-hidden="true" data-progresso></span>
     <div class="header-bar flex items-center justify-between gap-6">
 
       <a class="marca shrink-0" href="#inicio" aria-label="Início">
@@ -113,8 +91,8 @@
       <nav class="hidden lg:block" aria-label="Principal">
         <ul class="nav-lista flex items-center gap-6" role="list" data-nav-desktop>
           <li><a class="nav-link" href="#sobre" data-nav-link>Sobre mim</a></li>
-          <li><a class="nav-link" href="#ajuda" data-nav-link>Como posso ajudar</a></li>
-          <li><a class="nav-link" href="#atendimento" data-nav-link>Atendimento</a></li>
+          <li><a class="nav-link" href="#abordagem" data-nav-link>Minha abordagem</a></li>
+          <li><a class="nav-link" href="#como-funciona" data-nav-link>Como funciona</a></li>
           <li><a class="nav-link" href="#duvidas" data-nav-link>Dúvidas</a></li>
         </ul>
       </nav>
@@ -141,8 +119,8 @@
     <nav aria-label="Menu">
       <ul class="menu-panel__lista max-w-lg border-t border-surface-2" role="list">
         <li><a class="menu-panel__link" href="#sobre" data-nav-link>Sobre mim</a></li>
-        <li><a class="menu-panel__link" href="#ajuda" data-nav-link>Como posso ajudar</a></li>
-        <li><a class="menu-panel__link" href="#atendimento" data-nav-link>Atendimento</a></li>
+        <li><a class="menu-panel__link" href="#abordagem" data-nav-link>Minha abordagem</a></li>
+        <li><a class="menu-panel__link" href="#como-funciona" data-nav-link>Como funciona</a></li>
         <li><a class="menu-panel__link" href="#duvidas" data-nav-link>Dúvidas</a></li>
       </ul>
     </nav>
@@ -158,54 +136,44 @@
   <main id="conteudo">
 
     <!-- ================================= HERO ================================= -->
-    <section class="relative" id="inicio" aria-labelledby="hero-titulo">
-      <div class="mx-auto grid max-w-[82rem] gap-12 px-4 pt-28 pb-6 sm:px-6 md:px-8 md:pt-36 md:pb-10
-                  lg:min-h-svh lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-10 lg:pt-32 lg:pb-16 xl:gap-20">
+    <!-- Celular/tablet: foto em tela cheia, título no alto e botão na base.
+         Desktop: texto à esquerda, foto à direita. -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="hero__grade">
 
-        <!-- Texto: headline → subheadline → botões -->
-        <div class="lg:col-span-7">
-          <h1 class="max-w-[13ch] text-display" id="hero-titulo">
+        <div class="hero__texto">
+          <h1 class="hero__titulo text-display" id="hero-titulo" data-palavras>
             <em class="block" data-dado="hero.tituloDestaque">Um espaço seguro</em>
-            <span data-dado="hero.tituloAntes">para </span><span class="text-rosa-texto" data-dado="hero.tituloCor">cuidar de você</span><span data-dado="hero.tituloDepois">, no seu tempo</span>
+            <span data-dado="hero.tituloAntes">para </span><span class="riscado"><span data-dado="hero.tituloCor">cuidar de você</span><svg class="riscado__traco" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M42 16C110 2 236 0 280 24c32 20-10 44-108 50C84 79 8 68 8 42 8 18 92 6 214 12"/></svg></span><span data-dado="hero.tituloDepois"> no seu tempo</span>
           </h1>
 
-          <p class="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted md:mt-8 md:text-xl" data-dado="hero.subtitulo">
-            Psicoterapia com escuta acolhedora, ética e sigilosa.
-          </p>
-
-          <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2 md:mt-10">
-            <a class="btn-flow" href="#contato" data-dado-attr="href:auto.agendarLink">
+          <div class="hero__base">
+            <p class="hero__sub" data-dado="hero.subtitulo">
+              Psicoterapia com escuta acolhedora, ética e sigilosa.
+            </p>
+            <div class="hero__acoes">
+              <a class="btn-flow" href="#contato" data-dado-attr="href:auto.agendarLink">
               <span class="btn-flow__label"><span class="btn-flow__text" data-dado="contato.botaoAgendar">Marcar primeira sessão</span></span>
           <span class="btn-flow__dot" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </a>
-            <a class="link-draw" href="#ajuda" data-dado="hero.linkSecundario">Como posso ajudar você</a>
+              <a class="link-draw" href="#abordagem" data-dado="hero.linkSecundario">Conheça minha abordagem</a>
+            </div>
           </div>
         </div>
 
-        <!-- Foto + cartão de modalidade (metade sobre a foto, metade sobre o fundo) -->
-        <div class="relative mb-24 sm:mb-20 lg:col-span-5 lg:mb-0 lg:ml-auto lg:w-full lg:max-w-[30rem]">
-          <div class="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-[#8E9196] md:aspect-[16/11] lg:aspect-[4/5] lg:rounded-[2rem]">
+        <div class="hero__midia">
+          <div class="hero__quadro">
             <picture>
-              <source type="image/avif"
-                      srcset="assets/img/detalhe-01-480.avif 480w, assets/img/detalhe-01-800.avif 800w, assets/img/detalhe-01-1200.avif 1200w, assets/img/detalhe-01-1600.avif 1600w"
-                      sizes="(min-width: 1100px) 480px, (min-width: 768px) 90vw, 100vw">
-              <source type="image/webp"
-                      srcset="assets/img/detalhe-01-480.webp 480w, assets/img/detalhe-01-800.webp 800w, assets/img/detalhe-01-1200.webp 1200w, assets/img/detalhe-01-1600.webp 1600w"
-                      sizes="(min-width: 1100px) 480px, (min-width: 768px) 90vw, 100vw">
-              <img class="absolute inset-0 size-full object-cover object-[50%_14%] md:object-[50%_24%] lg:object-[50%_16%]"
-                   src="assets/img/detalhe-01-800.webp" width="1200" height="1800"
-                   alt="Ana Paula Ferreira, psicóloga, de braços cruzados e olhar sereno em retrato de estúdio"
-                   data-dado-attr="alt:hero.fotoAlt"
-                   fetchpriority="high" decoding="async">
+              <source type="image/avif" srcset="assets/img/hero-azul-480.avif 480w, assets/img/hero-azul-800.avif 800w, assets/img/hero-azul-1200.avif 1200w, assets/img/hero-azul-1600.avif 1600w" sizes="(min-width: 1100px) 520px, 130vw">
+              <source type="image/webp" srcset="assets/img/hero-azul-480.webp 480w, assets/img/hero-azul-800.webp 800w, assets/img/hero-azul-1200.webp 1200w, assets/img/hero-azul-1600.webp 1600w" sizes="(min-width: 1100px) 520px, 130vw">
+              <img class="hero__foto" src="assets/img/hero-azul-800.webp" width="1200" height="1800"
+                   alt="Ana Paula Ferreira, psicóloga, em retrato de estúdio com fundo azul" data-dado-attr="alt:hero.fotoAlt" fetchpriority="high" data-parallax="0.12" decoding="async">
             </picture>
           </div>
-
-          <ul class="modal-card absolute inset-x-4 -bottom-14 z-10 divide-y divide-surface-2
-                     sm:inset-x-auto sm:left-6 sm:-bottom-12 sm:w-80
-                     lg:-left-16 lg:bottom-10 lg:w-72"
+          <ul class="modal-card absolute z-10 hidden divide-y divide-surface-2 lg:-left-16 lg:bottom-10 lg:block lg:w-72"
               role="list" aria-label="Modalidades de atendimento">
             <li data-dado-if="auto.presencialTexto">
-              <a class="modal-card__item" href="#atendimento">
+              <a class="modal-card__item" href="#como-funciona">
                 <span class="modal-card__icon" aria-hidden="true">
                   <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
                 </span>
@@ -216,7 +184,7 @@
               </a>
             </li>
             <li data-dado-if="auto.onlineTexto">
-              <a class="modal-card__item" href="#atendimento">
+              <a class="modal-card__item" href="#como-funciona">
                 <span class="modal-card__icon" aria-hidden="true">
                   <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>
                 </span>
@@ -233,7 +201,7 @@
     </section>
 
     <!-- ============================ FAIXA ANIMADA (Ψ) ============================ -->
-    <section class="faixa relative overflow-hidden bg-dark py-4 text-white md:py-5" aria-label="Sobre o atendimento" data-faixa>
+    <section class="faixa relative overflow-hidden bg-azul-botao py-4 text-white md:py-5" aria-label="Sobre o atendimento" data-faixa>
       <div class="faixa__janela">
         <div class="faixa__trilha">
           <ul class="faixa__grupo" role="list" data-dado-lista="faixa.itens"><template>
@@ -258,51 +226,52 @@
 
         <!-- Rótulo + título -->
         <header class="revela lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:self-end" data-anima>
-          <p class="flex items-center gap-2 text-xs font-medium tracking-[0.16em] text-rosa-forte uppercase">
+          <p class="flex items-center gap-2 text-xs font-medium tracking-[0.16em] text-azul-forte uppercase">
             <svg class="h-4 w-3.5" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><use href="#psi"/></svg>
             <span data-dado="sobre.rotulo">Sobre mim</span>
           </p>
-          <h2 class="mt-4 text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)] leading-[1.04] tracking-[-0.035em]" id="sobre-titulo">
+          <h2 class="mt-4 text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)] leading-[1.04] tracking-[-0.035em]" id="sobre-titulo" data-palavras>
             <em data-dado="sobre.tituloDestaque">Prazer,</em> <span data-dado="sobre.titulo">eu sou a Ana Paula</span>
           </h2>
         </header>
 
-        <!-- Foto + selo giratório -->
-        <div class="revela relative mx-auto w-full max-w-[30rem] lg:col-span-5 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:self-center" style="--atraso: 120ms" data-anima>
-          <div class="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-[#8E9196] lg:rounded-[2rem]">
+        <!-- Duas fotos (com profundidade ao rolar) + selo giratório -->
+        <div class="duo relative mx-auto w-full max-w-[30rem] lg:col-span-5 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:self-center" data-anima>
+          <div class="duo__maior cortina">
             <picture>
-              <source type="image/avif"
-                      srcset="assets/img/sobre-480.avif 480w, assets/img/sobre-800.avif 800w, assets/img/sobre-1200.avif 1200w"
-                      sizes="(min-width: 1100px) 480px, (min-width: 480px) 480px, 100vw">
-              <source type="image/webp"
-                      srcset="assets/img/sobre-480.webp 480w, assets/img/sobre-800.webp 800w, assets/img/sobre-1200.webp 1200w"
-                      sizes="(min-width: 1100px) 480px, (min-width: 480px) 480px, 100vw">
-              <img class="absolute inset-0 size-full object-cover object-[50%_18%]"
-                   src="assets/img/sobre-800.webp" width="1200" height="1800"
-                   alt="Ana Paula Ferreira, psicóloga, sorrindo, com as mãos nos bolsos, em retrato de estúdio"
-                   data-dado-attr="alt:sobre.fotoAlt"
-                   loading="lazy" decoding="async">
+              <source type="image/avif" srcset="assets/img/sobre-azul-480.avif 480w, assets/img/sobre-azul-800.avif 800w, assets/img/sobre-azul-1200.avif 1200w, assets/img/sobre-azul-1600.avif 1600w" sizes="(min-width: 480px) 480px, 100vw">
+              <source type="image/webp" srcset="assets/img/sobre-azul-480.webp 480w, assets/img/sobre-azul-800.webp 800w, assets/img/sobre-azul-1200.webp 1200w, assets/img/sobre-azul-1600.webp 1600w" sizes="(min-width: 480px) 480px, 100vw">
+              <img class="duo__img object-top" src="assets/img/sobre-azul-800.webp" width="1200" height="1800"
+                   alt="Ana Paula Ferreira, psicóloga, sorrindo, com a mão no bolso" data-dado-attr="alt:sobre.fotoAlt" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="duo__menor cortina" data-parallax="-0.08">
+            <picture>
+              <source type="image/avif" srcset="assets/img/detalhe-01-azul-480.avif 480w, assets/img/detalhe-01-azul-800.avif 800w, assets/img/detalhe-01-azul-1200.avif 1200w, assets/img/detalhe-01-azul-1600.avif 1600w" sizes="220px">
+              <source type="image/webp" srcset="assets/img/detalhe-01-azul-480.webp 480w, assets/img/detalhe-01-azul-800.webp 800w, assets/img/detalhe-01-azul-1200.webp 1200w, assets/img/detalhe-01-azul-1600.webp 1600w" sizes="220px">
+              <img class="duo__img object-[45%_12%]" src="assets/img/detalhe-01-azul-800.webp" width="1200" height="1800"
+                   alt="" loading="lazy" decoding="async">
             </picture>
           </div>
 
           <!-- Selo: texto girando em volta do Ψ (decorativo; a mesma informação está ao lado) -->
-          <div class="selo absolute -top-7 right-3 size-28 sm:-right-6 md:size-32 lg:-top-9 lg:-right-10" aria-hidden="true">
+          <div class="selo absolute right-0 bottom-4 size-28 sm:-right-6 md:size-32 lg:-top-9 lg:-right-10 lg:bottom-auto" aria-hidden="true">
             <svg class="size-full" viewBox="0 0 120 120" focusable="false">
               <circle cx="60" cy="60" r="59" fill="#FFFFFF"/>
               <g class="selo__texto">
                 <path id="selo-circulo" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" fill="none"/>
-                <text font-size="7.4" font-weight="500" fill="#1F1A17" font-family="DM Sans, sans-serif">
+                <text font-size="7.4" font-weight="500" fill="#1F2A3A" font-family="DM Sans, sans-serif">
                   <textPath href="#selo-circulo" textLength="280" lengthAdjust="spacing" data-dado="auto.selo">PSICOLOGIA HISTÓRICO-CULTURAL • ADOLESCENTES E ADULTOS • </textPath>
                 </text>
               </g>
-              <use href="#psi" x="47" y="44" width="26" height="32" class="text-rosa-forte"/>
+              <use href="#psi" x="47" y="44" width="26" height="32" class="text-azul-forte"/>
             </svg>
           </div>
         </div>
 
         <!-- Texto + informações -->
         <div class="lg:col-span-6 lg:col-start-7 lg:row-start-2">
-          <div class="revela max-w-[36rem] space-y-4 text-[1.0625rem] leading-relaxed text-muted md:text-lg" style="--atraso: 200ms" data-anima data-dado-lista="sobre.paragrafos"><template>
+          <div class="max-w-[36rem] space-y-4 text-[1.0625rem] leading-relaxed md:text-lg" data-acende data-dado-lista="sobre.paragrafos"><template>
             <p>{{item}}</p>
           </template></div>
 
@@ -346,52 +315,86 @@
       </div>
     </section>
 
-    <!-- ============================ COMO POSSO AJUDAR ============================ -->
-    <section class="pb-20 md:pb-28 lg:pb-32" id="ajuda" aria-labelledby="ajuda-titulo">
-      <div class="mx-auto max-w-[82rem] px-4 sm:px-6 md:px-8 lg:px-10">
+    <!-- ============================= MINHA ABORDAGEM ============================= -->
+    <!-- Órbita: você no centro; relações, contexto e história em volta.
+         O anel acende conforme o cartão correspondente passa pela tela. -->
+    <section class="px-2 pb-2 md:px-4 md:pb-4" id="abordagem" aria-labelledby="abordagem-titulo">
+      <div class="abordagem mx-auto max-w-[84rem] rounded-[2rem] text-white md:rounded-[2.75rem]" data-orbita>
+        <div class="mx-auto max-w-[76rem] px-5 py-16 sm:px-8 md:px-12 md:py-24 lg:px-14">
 
-        <!-- Cabeçalho: título à esquerda, texto à direita -->
-        <div class="revela grid gap-6 border-t border-surface-2 pt-14 md:pt-20 lg:grid-cols-12 lg:items-end lg:gap-12 lg:pt-24" data-anima>
-          <header class="lg:col-span-7">
-            <p class="flex items-center gap-2 text-xs font-medium tracking-[0.16em] text-rosa-forte uppercase">
-              <svg class="h-4 w-3.5" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><use href="#psi"/></svg>
-              <span data-dado="ajuda.rotulo">Como posso ajudar</span>
-            </p>
-            <h2 class="mt-4 max-w-[16ch] text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)] leading-[1.04] tracking-[-0.035em]" id="ajuda-titulo">
-              <em data-dado="ajuda.tituloDestaque">Você não precisa</em> <span data-dado="ajuda.titulo">enfrentar tudo sem apoio</span>
-            </h2>
+          <header class="revela grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12" data-anima>
+            <div class="lg:col-span-7">
+              <p class="flex items-center gap-2 text-xs font-medium tracking-[0.16em] uppercase">
+                <svg class="h-4 w-3.5" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><use href="#psi"/></svg>
+                <span data-dado="abordagem.rotulo">Minha abordagem</span>
+              </p>
+              <h2 class="mt-4 text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)] leading-[1.04] tracking-[-0.035em]" id="abordagem-titulo" data-palavras>
+                <em data-dado="abordagem.tituloDestaque">Ninguém se entende</em> <span data-dado="abordagem.titulo">fora da própria história</span>
+              </h2>
+            </div>
+            <p class="max-w-[32rem] text-[1.0625rem] leading-relaxed md:text-lg lg:col-span-5 lg:justify-self-end" data-dado="abordagem.texto"></p>
           </header>
-          <p class="max-w-[30rem] text-[1.0625rem] leading-relaxed text-muted md:text-lg lg:col-span-5 lg:justify-self-end" data-dado="ajuda.texto">
-            Cada pessoa chega com uma história única.
-          </p>
+
+          <div class="abordagem__corpo">
+            <div class="orbita" aria-hidden="true">
+              <svg class="orbita__svg" viewBox="0 0 400 400" focusable="false">
+              <g class="orbita__anel" data-orbita-anel="1">
+                <g class="orbita__balanco orbita__balanco--1">
+                  <circle class="orbita__linha" cx="200" cy="200" r="92" pathLength="100" stroke-dasharray="75 25" stroke-dashoffset="-87.5"/>
+                  <path id="orbita-1" d="M200,200 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0" fill="none"/>
+                  <text class="orbita__texto"><textPath href="#orbita-1" startOffset="25%" text-anchor="middle" data-dado="abordagem.itens.1.titulo"></textPath></text>
+                </g>
+                <g class="orbita__giro orbita__giro--1">
+                  <circle class="orbita__planeta" cx="200" cy="292" r="6"/>
+                </g>
+              </g>
+              <g class="orbita__anel" data-orbita-anel="2">
+                <g class="orbita__balanco orbita__balanco--2">
+                  <circle class="orbita__linha" cx="200" cy="200" r="138" pathLength="100" stroke-dasharray="84 16" stroke-dashoffset="-83.0"/>
+                  <path id="orbita-2" d="M200,200 m-138,0 a138,138 0 1,1 276,0 a138,138 0 1,1 -276,0" fill="none"/>
+                  <text class="orbita__texto"><textPath href="#orbita-2" startOffset="25%" text-anchor="middle" data-dado="abordagem.itens.2.titulo"></textPath></text>
+                </g>
+                <g class="orbita__giro orbita__giro--2">
+                  <circle class="orbita__planeta" cx="200" cy="338" r="7"/>
+                </g>
+              </g>
+              <g class="orbita__anel" data-orbita-anel="3">
+                <g class="orbita__balanco orbita__balanco--3">
+                  <circle class="orbita__linha" cx="200" cy="200" r="184" pathLength="100" stroke-dasharray="88 12" stroke-dashoffset="-81.0"/>
+                  <path id="orbita-3" d="M200,200 m-184,0 a184,184 0 1,1 368,0 a184,184 0 1,1 -368,0" fill="none"/>
+                  <text class="orbita__texto"><textPath href="#orbita-3" startOffset="25%" text-anchor="middle" data-dado="abordagem.itens.3.titulo"></textPath></text>
+                </g>
+                <g class="orbita__giro orbita__giro--3">
+                  <circle class="orbita__planeta" cx="200" cy="384" r="8"/>
+                </g>
+              </g>
+                <g class="orbita__centro" data-orbita-anel="0">
+                  <circle class="orbita__halo" cx="200" cy="200" r="50"/>
+                  <circle class="orbita__nucleo" cx="200" cy="200" r="50"/>
+                  <text x="200" y="208" text-anchor="middle" class="orbita__voce" data-dado="abordagem.itens.0.titulo">Você</text>
+                </g>
+              </svg>
+            </div>
+
+            <ul class="orbita-cartoes" role="list" data-dado-lista="abordagem.itens"><template>
+              <li class="orbita-cartao">
+                <h3>{{titulo}}</h3>
+                <p>{{texto}}</p>
+              </li>
+            </template></ul>
+          </div>
+
         </div>
-
-        <!-- Cards dos temas (gerados a partir de ajuda.temas no dados.js) -->
-        <ul class="temas mt-12 grid gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 lg:gap-5" role="list"
-            data-dado-lista="ajuda.temas" data-anima><template>
-          <li class="tema-card info-icone">
-            <span class="info-icone__circulo" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icone-{{icone}}"/></svg></span>
-            <h3 class="mt-8 text-[1.375rem] leading-tight tracking-[-0.02em]">{{titulo}}</h3>
-            <p class="mt-3 text-[0.9375rem] leading-relaxed text-muted">{{texto}}</p>
-          </li>
-        </template></ul>
-
-        <!-- Rodapé da seção -->
-        <div class="mt-10 flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6 md:mt-12">
-          <p class="max-w-[34rem] text-[0.9375rem] text-muted" data-dado="ajuda.rodape">Não encontrou o que procura?</p>
-          <a class="link-draw shrink-0" href="#contato" data-dado="ajuda.link" data-dado-attr="href:auto.agendarLink">Marcar uma conversa</a>
-        </div>
-
       </div>
     </section>
 
     <!-- ============================== ATENDIMENTO ============================== -->
     <!-- Card grande em tons de linho/rosé, com luzes por dentro.
          Cards ligados por uma trilha de luz + foto que muda a cada etapa. -->
-    <section class="px-2 md:px-4" id="atendimento" aria-labelledby="atendimento-titulo" data-fixar>
+    <section class="px-2 md:px-4" id="como-funciona" aria-labelledby="atendimento-titulo" data-fixar>
       <div class="painel isolate mx-auto max-w-[84rem] overflow-clip rounded-[2rem] md:rounded-[2.75rem]" data-painel>
 
-      <!-- Fundo vivo: luzes rosa (seguem o mouse) + Ψ gigante girando -->
+      <!-- Fundo vivo: luzes azuis (seguem o mouse) + Ψ gigante girando -->
       <div class="painel__fundo" aria-hidden="true">
         <div class="painel__luz painel__luz--1"><span></span></div>
         <div class="painel__luz painel__luz--2"><span></span></div>
@@ -406,11 +409,11 @@
           <!-- Título + etapas com trilha de luz -->
           <div class="relative min-w-0 lg:col-span-6 lg:self-center">
             <header class="revela mb-8 md:mb-10" data-anima>
-              <p class="flex items-center gap-2 text-xs font-medium tracking-[0.16em] text-rosa-forte uppercase">
+              <p class="flex items-center gap-2 text-xs font-medium tracking-[0.16em] text-azul-forte uppercase">
                 <svg class="h-4 w-3.5" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><use href="#psi"/></svg>
                 <span data-dado="processo.rotulo">Atendimento</span>
               </p>
-              <h2 class="mt-4 text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)] leading-[1.04] tracking-[-0.035em]" id="atendimento-titulo">
+              <h2 class="mt-4 text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)] leading-[1.04] tracking-[-0.035em]" id="atendimento-titulo" data-palavras>
                 <em data-dado="processo.tituloDestaque">Como funciona</em> <span data-dado="processo.titulo">o atendimento</span>
               </h2>
             </header>
@@ -484,19 +487,19 @@
 
         <!-- Coluna fixa: título + cartão de ajuda -->
         <aside class="revela lg:sticky lg:top-28 lg:col-span-4 lg:self-start" data-anima>
-          <p class="flex items-center gap-2 text-xs font-medium tracking-[0.16em] text-rosa-forte uppercase">
+          <p class="flex items-center gap-2 text-xs font-medium tracking-[0.16em] text-azul-forte uppercase">
             <svg class="h-4 w-3.5" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><use href="#psi"/></svg>
             <span data-dado="duvidas.rotulo">Dúvidas</span>
           </p>
-          <h2 class="mt-4 text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)] leading-[1.04] tracking-[-0.035em]" id="duvidas-titulo">
+          <h2 class="mt-4 text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)] leading-[1.04] tracking-[-0.035em]" id="duvidas-titulo" data-palavras>
             <em data-dado="duvidas.tituloDestaque">Perguntas</em> <span data-dado="duvidas.titulo">frequentes</span>
           </h2>
           <p class="mt-6 max-w-[24rem] text-[1.0625rem] leading-relaxed text-muted" data-dado="duvidas.texto">
             Algumas dúvidas comuns de quem está pensando em começar a terapia.
           </p>
 
-          <div class="mt-10 hidden max-w-[24rem] rounded-[1.75rem] bg-rosa/12 p-7 lg:block">
-            <span class="grid size-11 place-items-center rounded-full bg-rosa/35 text-rosa-forte" aria-hidden="true">
+          <div class="mt-10 hidden max-w-[24rem] rounded-[1.75rem] bg-[#E1EAF3] p-7 lg:block">
+            <span class="grid size-11 place-items-center rounded-full bg-white text-azul-forte" aria-hidden="true">
               <svg class="h-5 w-4" viewBox="0 0 40 48" focusable="false"><use href="#psi"/></svg>
             </span>
             <p class="mt-5 text-xl leading-snug tracking-[-0.02em]" data-dado="duvidas.ajudaTitulo">Ficou com alguma dúvida?</p>
@@ -522,7 +525,7 @@
           </template></ul>
 
           <!-- No celular, o cartão de ajuda vem depois das perguntas -->
-          <div class="mt-10 rounded-[1.75rem] bg-rosa/12 p-7 lg:hidden">
+          <div class="mt-10 rounded-[1.75rem] bg-[#E1EAF3] p-7 lg:hidden">
             <p class="text-xl leading-snug tracking-[-0.02em]" data-dado="duvidas.ajudaTitulo">Ficou com alguma dúvida?</p>
             <p class="mt-2 text-[0.9375rem] text-muted" data-dado="duvidas.ajudaTexto">Me mande uma mensagem.</p>
             <a class="link-draw mt-3" href="#contato" data-dado="duvidas.ajudaLink" data-dado-attr="href:auto.agendarLink">Falar comigo</a>
@@ -536,6 +539,12 @@
     <section class="px-2 md:px-4" id="contato" aria-labelledby="contato-titulo">
       <div class="cta relative isolate overflow-hidden rounded-[2rem] px-6 py-20 text-center text-white md:rounded-[3rem] md:py-28 lg:py-32" data-anima>
 
+        <!-- Ondas em movimento na base (decorativas) -->
+        <div class="ondas" aria-hidden="true">
+          <svg class="ondas__onda ondas__onda--1" viewBox="0 0 2400 160" preserveAspectRatio="none" focusable="false"><path d="M0 70C150 20 300 20 600 70S1050 120 1200 70s300-50 600 0 450 50 600 0v90H0Z"/></svg>
+          <svg class="ondas__onda ondas__onda--2" viewBox="0 0 2400 160" preserveAspectRatio="none" focusable="false"><path d="M0 90c200 40 400 40 600 0s400-40 600 0 400 40 600 0 400-40 600 0v70H0Z"/></svg>
+        </div>
+
         <!-- Dois Ψ que se desenham nas laterais (decorativos) -->
         <svg class="cta__psi cta__psi--1" viewBox="0 0 40 48" aria-hidden="true" focusable="false">
           <path pathLength="1" d="M7 9c0 13 5 20 13 20s13-7 13-20"/><path pathLength="1" d="M20 4v40"/><path pathLength="1" d="M14 44h12M4 9h6M30 9h6M17 4h6"/>
@@ -544,15 +553,15 @@
           <path pathLength="1" d="M7 9c0 13 5 20 13 20s13-7 13-20"/><path pathLength="1" d="M20 4v40"/><path pathLength="1" d="M14 44h12M4 9h6M30 9h6M17 4h6"/>
         </svg>
 
-        <p class="cta__entra flex items-center justify-center gap-2 text-xs font-medium tracking-[0.16em] text-white/85 uppercase">
+        <p class="cta__entra flex items-center justify-center gap-2 text-xs font-medium tracking-[0.16em] text-white uppercase">
           <svg class="h-4 w-3.5" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><use href="#psi"/></svg>
           <span data-dado="ctaFinal.rotulo">Vamos conversar?</span>
         </p>
         <h2 class="cta__entra mx-auto mt-5 max-w-[15ch] text-[clamp(2.5rem,1.55rem+3.9vw,4.75rem)] leading-[1.02] tracking-[-0.04em]"
-            style="--atraso: 100ms" id="contato-titulo">
+            style="--atraso: 100ms" id="contato-titulo" data-palavras>
           <em data-dado="ctaFinal.tituloDestaque">O primeiro passo</em> <span data-dado="ctaFinal.titulo">pode ser uma conversa</span>
         </h2>
-        <p class="cta__entra mx-auto mt-6 max-w-[34rem] text-[1.0625rem] leading-relaxed text-white/85 md:text-lg" style="--atraso: 200ms" data-dado="ctaFinal.texto">
+        <p class="cta__entra mx-auto mt-6 max-w-[34rem] text-[1.0625rem] leading-relaxed text-white md:text-lg" style="--atraso: 200ms" data-dado="ctaFinal.texto">
           Me chame para tirar suas dúvidas ou marcar a primeira sessão.
         </p>
 

@@ -4,7 +4,7 @@ Site estático (HTML + Tailwind CSS v4 + JavaScript puro), pensado para a Cloudf
 
 ## Editar o conteúdo
 
-**Quase tudo fica em `js/dados.js`**: nome, CRP, contatos, textos das seções, temas,
+**Quase tudo fica em `js/dados.js`**: nome, CRP, contatos, textos das seções, abordagem,
 etapas do atendimento, perguntas frequentes etc. Edite, salve e recarregue a página
 (use **Ctrl+F5** para não pegar a versão antiga do cache).
 
@@ -12,7 +12,7 @@ Campo vazio (`""`) esconde o bloco correspondente no site (ex.: sem Instagram, o
 
 | Quero mudar…                         | Onde                                  |
 |--------------------------------------|---------------------------------------|
-| Textos, contatos, CRP, temas, FAQ    | `js/dados.js`                          |
+| Textos, contatos, CRP, abordagem, FAQ    | `js/dados.js`                          |
 | Cores, fontes, animações             | `src/input.css` (depois `npm run build:css`) |
 | Estrutura das seções                 | `index.html`                           |
 | Fotos                                | `fotos-cliente/` + `npm run imagens`   |
@@ -36,7 +36,7 @@ O `npm run build` avisa o que falta antes de publicar (domínio, CRP, WhatsApp).
 - [ ] `crpNumero` e `crpRegiao` preenchidos (obrigatório pelo CFP)
 - [ ] `whatsapp`, `email`, `instagram` preenchidos
 - [ ] `site.dominio` preenchido (ex.: `https://anapaulaferreira.com.br`), para SEO, sitemap e prévia de link
-- [ ] Textos revisados pela Ana Paula (bio, temas, etapas, FAQ, política de privacidade)
+- [ ] Textos revisados pela Ana Paula (bio, abordagem, etapas, FAQ, política de privacidade)
 - [ ] `npm run build` sem avisos
 
 ## Publicar na Cloudflare Pages
@@ -89,5 +89,6 @@ assets/img/           fotos otimizadas (AVIF/WebP) e imagem de compartilhamento
 fotos-cliente/        fotos originais (não vão para o site)
 scripts/build.mjs     build: grava os dados no HTML e gera dist/
 scripts/imagens.py    otimização das fotos
+scripts/fundo-azul.py  troca o fundo cinza dos retratos pelo azul da marca
 _headers              cabeçalhos de cache e segurança (Cloudflare)
 ```

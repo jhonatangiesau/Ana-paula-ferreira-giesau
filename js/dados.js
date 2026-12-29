@@ -43,7 +43,7 @@ window.DADOS = {
   },
 
   contato: {
-    whatsapp: "47996956389",                  // só números, com DDI e DDD. Ex.: "5547999998888"
+    whatsapp: "5547996956389",                  // só números, com DDI e DDD. Ex.: "5547999998888"
     whatsappMensagem: "Olá! Vim pelo site e gostaria de agendar uma conversa.",
     email: "",
     instagram: "aninha_nina",                 // só o usuário, sem @. Ex.: "anapaulaferreira.psi"
@@ -55,11 +55,11 @@ window.DADOS = {
   hero: {
     tituloDestaque: "Um espaço seguro",     // 1ª linha, em itálico serifado
     tituloAntes: "para ",                   // 2ª parte: texto normal (mantenha o espaço no fim)
-    tituloCor: "cuidar de você",            // trecho na cor rosa
-    tituloDepois: ", no seu tempo",         // continuação após o trecho rosa
+    tituloCor: "cuidar de você",            // trecho em azul, circulado à mão
+    tituloDepois: " no seu tempo",          // continuação após o trecho em azul
     subtitulo: "Psicoterapia com escuta acolhedora, ética e sigilosa. Atendimento presencial em Joinville e Itapoá e online para todo o Brasil.",
-    linkSecundario: "Como posso ajudar você", // link de texto ao lado do botão (leva para "Como posso ajudar")
-    fotoAlt: "Ana Paula Ferreira, psicóloga, de braços cruzados e olhar sereno em retrato de estúdio",
+    linkSecundario: "Conheça minha abordagem", // link de texto junto do botão (leva para "Minha abordagem")
+    fotoAlt: "Ana Paula Ferreira, psicóloga, com leve sorriso e mão na cintura, em retrato com fundo azul",
   },
 
   // Faixa animada abaixo da primeira dobra (separada pelo símbolo Ψ).
@@ -86,45 +86,38 @@ window.DADOS = {
       "Meu trabalho segue a Psicologia Histórico-Cultural, que compreende cada pessoa a partir da sua história, das suas relações e do contexto em que vive. Na terapia, olhamos juntos para o que você sente sem separar isso da vida que você leva.",
       "Aqui você encontra um espaço de escuta atenta, ética e sem julgamentos, para falar com calma, no seu tempo.",
     ],
-    fotoAlt: "Ana Paula Ferreira, psicóloga, sorrindo, com as mãos nos bolsos, em retrato de estúdio",
+    fotoAlt: "Ana Paula Ferreira, psicóloga, sorrindo, com a mão no bolso, em retrato com fundo azul",
   },
 
-  // Seção "Como posso ajudar". RASCUNHO dos textos: revise com a Ana Paula.
-  // Cada tema: { icone, titulo, texto }.
-  // Ícones disponíveis: "ansiedade", "tristeza", "estresse", "luto",
-  //                     "autoestima", "relacionamentos", "familia", "adolescencia"
-  ajuda: {
-    rotulo: "Como posso ajudar",
-    tituloDestaque: "Você não precisa",       // em itálico serifado
-    titulo: "enfrentar tudo sem apoio",
-    texto: "Cada pessoa chega com uma história única. Estes são alguns dos temas que acompanho na terapia, sempre olhando para você e para o contexto em que vive.",
-    temas: [
+  // Seção "Minha abordagem". RASCUNHO dos textos: revise com a Ana Paula.
+  // São sempre 4 itens: o 1º é o centro da órbita; os outros, os três anéis
+  // (de dentro para fora). O título aparece no anel e no cartão.
+  abordagem: {
+    rotulo: "Minha abordagem",
+    tituloDestaque: "Ninguém se entende",     // em itálico serifado
+    titulo: "fora da própria história",
+    texto: "Trabalho com a Psicologia Histórico-Cultural, que tem origem nos estudos de Vigotski. Ela não olha só para o sintoma: busca compreender como o que você sente se formou na vida que você vive.",
+    itens: [
       {
-        icone: "ansiedade",
-        titulo: "Ansiedade",
-        texto: "Quando a preocupação toma conta e fica difícil desacelerar. Vamos entender juntos de onde ela vem e como aparece na sua rotina.",
+        titulo: "Você",
+        texto: "O ponto de partida é o que você sente e pensa hoje, dito com as suas palavras e no seu ritmo.",
       },
       {
-        icone: "tristeza",
-        titulo: "Tristeza e depressão",
-        texto: "Desânimo, cansaço e a sensação de que as coisas perderam o sentido. Um espaço para acolher esse momento, sem pressa e sem julgamentos.",
+        titulo: "Suas relações",
+        texto: "Família, amizades, amores, colegas. É na convivência que aprendemos a sentir, a falar e a nos enxergar.",
       },
       {
-        icone: "estresse",
-        titulo: "Estresse e esgotamento",
-        texto: "Sobrecarga no trabalho, nos estudos ou em casa. Olhar com cuidado para as exigências do dia a dia e para os limites que você sente.",
+        titulo: "Seu contexto",
+        texto: "Trabalho, estudos, cidade, cultura. As condições em que você vive também fazem parte do que você sente.",
       },
       {
-        icone: "luto",
-        titulo: "Luto e perdas",
-        texto: "A morte de alguém querido, um término ou uma mudança difícil. Cada perda tem o seu tempo e pode ser vivida com acompanhamento.",
+        titulo: "Sua história",
+        texto: "O que você viveu ajuda a entender o agora. E, como a história continua, há espaço para construir novos sentidos.",
       },
     ],
-    rodape: "Não encontrou o que procura? Também podemos conversar sobre outras questões que você esteja vivendo.",
-    link: "Marcar uma conversa",
   },
 
-  // Seção "Atendimento" (passo a passo). RASCUNHO dos textos: revise.
+  // Seção "Como funciona" (passo a passo). RASCUNHO dos textos: revise.
   // Ícones disponíveis para os passos: "mensagem", "encontro", "continuidade"
   // imagem: nome base de uma foto otimizada em assets/img (ex.: "hero" usa
   //         hero-800.webp etc.). Para usar fotos novas, coloque em
@@ -214,7 +207,7 @@ window.DADOS = {
       // },
       {
         pergunta: "Como faço para agendar?",
-        resposta: "É só me chamar pelo WhatsApp, no botão “Marcar primeira sessão”. Respondo suas dúvidas e combinamos o melhor dia e horário para você.",
+        resposta: "É só me chamar pelo WhatsApp, no botão “Agendar primeira conversa”. Respondo suas dúvidas e combinamos o melhor dia e horário para você.",
       },
       {
         pergunta: "Este site atende emergências?",
@@ -223,7 +216,7 @@ window.DADOS = {
     ],
   },
 
-  // CTA final (bloco rosa antes do rodapé)
+  // CTA final (bloco azul antes do rodapé)
   ctaFinal: {
     rotulo: "Vamos conversar?",
     tituloDestaque: "O primeiro passo",       // em itálico serifado
@@ -241,7 +234,7 @@ window.DADOS = {
     titulo: "",                    // vazio = "Nome · Profissão"
     textura: "pontos",             // fundo: "pontos" | "linhas" | "nenhuma"
     descricao: "Psicóloga com atendimento presencial em Joinville e Itapoá (SC) e online para todo o Brasil. Escuta acolhedora, ética e sigilosa.",
-    imagemCompartilhamento: "assets/img/og-image.jpg", // 1200×630, aparece ao compartilhar o link
+    imagemCompartilhamento: "assets/img/og-azul.jpg", // 1200×630, aparece ao compartilhar o link
   },
 
 };

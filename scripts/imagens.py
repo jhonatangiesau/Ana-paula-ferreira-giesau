@@ -5,8 +5,8 @@ Gera, para cada foto (.jpg, .jpeg, .png, .webp), versões AVIF e WebP nas
 larguras 480/800/1200/1600, sem metadados EXIF (que podem conter localização
 GPS). Fotos menores que uma largura NÃO são ampliadas: o arquivo daquela
 largura é gerado no tamanho original (assim todo srcset do site encontra o
-arquivo). Também gera a imagem de compartilhamento og-image.jpg (1200x630) a
-partir de hero.jpg.
+arquivo). Também gera a imagem de compartilhamento og-azul.jpg (1200x630) a
+partir de hero-azul.jpg.
 
 Uso (na raiz do projeto):  python scripts/imagens.py   (ou npm run imagens)
 Requer: pip install pillow  (Pillow 11+ já lê/grava AVIF)
@@ -53,7 +53,7 @@ for foto in sorted(p for p in ORIGEM.iterdir() if p.suffix.lower() in EXTENSOES)
     print(f"ok  {nome}  ({original.width}x{original.height}){aviso}")
 
 # Imagem para compartilhamento (WhatsApp, Instagram, Google): 1200x630
-hero = ORIGEM / "hero.jpg"
+hero = ORIGEM / "hero-azul.jpg"
 if hero.exists():
     im = abrir(hero)
     alvo_w, alvo_h = 1200, 630
@@ -61,6 +61,6 @@ if hero.exists():
     im = im.resize((alvo_w, round(im.height * escala)), Image.LANCZOS)
     topo = round(im.height * 0.08)  # enquadra o rosto, próximo ao topo
     im.crop((0, topo, alvo_w, topo + alvo_h)).save(
-        DESTINO / "og-image.jpg", "JPEG", quality=82, optimize=True, progressive=True
+        DESTINO / "og-azul.jpg", "JPEG", quality=82, optimize=True, progressive=True
     )
-    print("ok  og-image.jpg (1200x630)")
+    print("ok  og-azul.jpg (1200x630)")
