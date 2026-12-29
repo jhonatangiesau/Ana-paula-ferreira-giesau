@@ -59,7 +59,7 @@ window.DADOS = {
     tituloDepois: " no seu tempo",          // continuação após o trecho em destaque
     subtitulo: "Psicoterapia com escuta acolhedora, ética e sigilosa. Atendimento presencial em Joinville e Itapoá e online para todo o Brasil.",
     linkSecundario: "Conheça minha abordagem", // link de texto junto do botão (leva para "Minha abordagem")
-    fotoAlt: "Ana Paula Ferreira, psicóloga, com leve sorriso e mão na cintura, em retrato com fundo vinho",
+    fotoAlt: "Ana Paula Ferreira, psicóloga, de braços cruzados, com olhar sereno para o lado, em retrato com fundo vinho",
   },
 
   // Faixa animada abaixo da primeira dobra (separada pelo símbolo Ψ).

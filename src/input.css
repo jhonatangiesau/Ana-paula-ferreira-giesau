@@ -1690,14 +1690,14 @@
 
   .hero__foto {
     position: absolute;
-    top: 10.5rem;
+    top: 11.75rem;
     left: 50%;
     width: max(100%, 52svh);
     max-width: none;
     height: auto;
     margin-left: calc(max(100%, 52svh) / -2);
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent 99%);
-    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent 99%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 80%, transparent 99%);
+    mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 80%, transparent 99%);
   }
 
   /* Véu escuro na base: garante a leitura do texto sobre a foto */
@@ -1758,7 +1758,7 @@
     }
     .hero__quadro::after { content: none; }
     .hero__foto {
-      inset: -4% 0 auto;
+      inset: 0 0 auto;
       width: 100%;
       margin: 0;
       -webkit-mask-image: none;

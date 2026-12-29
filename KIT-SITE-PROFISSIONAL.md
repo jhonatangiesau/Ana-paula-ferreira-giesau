@@ -457,13 +457,13 @@ Página principal: todas as seções, ícones (SVG) e ligações com os dados.
         <div class="hero__midia">
           <div class="hero__quadro">
             <picture>
-              <source type="image/avif" srcset="assets/img/hero-marca-480.avif 480w, assets/img/hero-marca-800.avif 800w, assets/img/hero-marca-1200.avif 1200w, assets/img/hero-marca-1600.avif 1600w" sizes="(min-width: 1100px) 520px, 110vw">
-              <source type="image/webp" srcset="assets/img/hero-marca-480.webp 480w, assets/img/hero-marca-800.webp 800w, assets/img/hero-marca-1200.webp 1200w, assets/img/hero-marca-1600.webp 1600w" sizes="(min-width: 1100px) 520px, 110vw">
-              <img class="hero__foto" src="assets/img/hero-marca-800.webp" width="1200" height="1800"
+              <source type="image/avif" srcset="assets/img/detalhe-01-marca-480.avif 480w, assets/img/detalhe-01-marca-800.avif 800w, assets/img/detalhe-01-marca-1200.avif 1200w, assets/img/detalhe-01-marca-1600.avif 1600w" sizes="(min-width: 1100px) 520px, 110vw">
+              <source type="image/webp" srcset="assets/img/detalhe-01-marca-480.webp 480w, assets/img/detalhe-01-marca-800.webp 800w, assets/img/detalhe-01-marca-1200.webp 1200w, assets/img/detalhe-01-marca-1600.webp 1600w" sizes="(min-width: 1100px) 520px, 110vw">
+              <img class="hero__foto" src="assets/img/detalhe-01-marca-800.webp" width="1200" height="1800"
                    alt="Ana Paula Ferreira, psicóloga, em retrato de estúdio com fundo vinho" data-dado-attr="alt:hero.fotoAlt" fetchpriority="high" data-parallax="0.12" decoding="async">
             </picture>
           </div>
-          <ul class="modal-card absolute z-10 hidden divide-y divide-surface-2 lg:-left-16 lg:bottom-10 lg:block lg:w-72"
+          <ul class="modal-card absolute z-10 hidden divide-y divide-surface-2 lg:-left-20 lg:-bottom-5 lg:block lg:w-72"
               role="list" aria-label="Modalidades de atendimento">
             <li data-dado-if="auto.presencialTexto">
               <a class="modal-card__item" href="#como-funciona">
@@ -540,9 +540,9 @@ Página principal: todas as seções, ícones (SVG) e ligações com os dados.
           </div>
           <div class="duo__menor cortina" data-parallax="-0.08">
             <picture>
-              <source type="image/avif" srcset="assets/img/detalhe-01-marca-480.avif 480w, assets/img/detalhe-01-marca-800.avif 800w, assets/img/detalhe-01-marca-1200.avif 1200w, assets/img/detalhe-01-marca-1600.avif 1600w" sizes="220px">
-              <source type="image/webp" srcset="assets/img/detalhe-01-marca-480.webp 480w, assets/img/detalhe-01-marca-800.webp 800w, assets/img/detalhe-01-marca-1200.webp 1200w, assets/img/detalhe-01-marca-1600.webp 1600w" sizes="220px">
-              <img class="duo__img object-[45%_12%]" src="assets/img/detalhe-01-marca-800.webp" width="1200" height="1800"
+              <source type="image/avif" srcset="assets/img/hero-marca-480.avif 480w, assets/img/hero-marca-800.avif 800w, assets/img/hero-marca-1200.avif 1200w, assets/img/hero-marca-1600.avif 1600w" sizes="220px">
+              <source type="image/webp" srcset="assets/img/hero-marca-480.webp 480w, assets/img/hero-marca-800.webp 800w, assets/img/hero-marca-1200.webp 1200w, assets/img/hero-marca-1600.webp 1600w" sizes="220px">
+              <img class="duo__img object-[50%_14%]" src="assets/img/hero-marca-800.webp" width="1200" height="1800"
                    alt="" loading="lazy" decoding="async">
             </picture>
           </div>
@@ -2641,14 +2641,14 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
 
   .hero__foto {
     position: absolute;
-    top: 10.5rem;
+    top: 11.75rem;
     left: 50%;
     width: max(100%, 52svh);
     max-width: none;
     height: auto;
     margin-left: calc(max(100%, 52svh) / -2);
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent 99%);
-    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent 99%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 80%, transparent 99%);
+    mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 80%, transparent 99%);
   }
 
   /* Véu escuro na base: garante a leitura do texto sobre a foto */
@@ -2709,7 +2709,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     }
     .hero__quadro::after { content: none; }
     .hero__foto {
-      inset: -4% 0 auto;
+      inset: 0 0 auto;
       width: 100%;
       margin: 0;
       -webkit-mask-image: none;
@@ -3110,7 +3110,7 @@ window.DADOS = {
     tituloDepois: " no seu tempo",          // continuação após o trecho em destaque
     subtitulo: "Psicoterapia com escuta acolhedora, ética e sigilosa. Atendimento presencial em Joinville e Itapoá e online para todo o Brasil.",
     linkSecundario: "Conheça minha abordagem", // link de texto junto do botão (leva para "Minha abordagem")
-    fotoAlt: "Ana Paula Ferreira, psicóloga, com leve sorriso e mão na cintura, em retrato com fundo vinho",
+    fotoAlt: "Ana Paula Ferreira, psicóloga, de braços cruzados, com olhar sereno para o lado, em retrato com fundo vinho",
   },
 
   // Faixa animada abaixo da primeira dobra (separada pelo símbolo Ψ).
@@ -4302,7 +4302,7 @@ larguras 480/800/1200/1600, sem metadados EXIF (que podem conter localização
 GPS). Fotos menores que uma largura NÃO são ampliadas: o arquivo daquela
 largura é gerado no tamanho original (assim todo srcset do site encontra o
 arquivo). Também gera a imagem de compartilhamento og-marca.jpg (1200x630) a
-partir de hero-marca.jpg.
+partir de detalhe-01-marca.jpg.
 
 Uso (na raiz do projeto):  python scripts/imagens.py   (ou npm run imagens)
 Requer: pip install pillow  (Pillow 11+ já lê/grava AVIF)
@@ -4349,13 +4349,13 @@ for foto in sorted(p for p in ORIGEM.iterdir() if p.suffix.lower() in EXTENSOES)
     print(f"ok  {nome}  ({original.width}x{original.height}){aviso}")
 
 # Imagem para compartilhamento (WhatsApp, Instagram, Google): 1200x630
-hero = ORIGEM / "hero-marca.jpg"
-if hero.exists():
-    im = abrir(hero)
+principal = ORIGEM / "detalhe-01-marca.jpg"
+if principal.exists():
+    im = abrir(principal)
     alvo_w, alvo_h = 1200, 630
     escala = alvo_w / im.width
     im = im.resize((alvo_w, round(im.height * escala)), Image.LANCZOS)
-    topo = round(im.height * 0.08)  # enquadra o rosto, próximo ao topo
+    topo = round(im.height * 0.045)  # enquadra o rosto, próximo ao topo
     im.crop((0, topo, alvo_w, topo + alvo_h)).save(
         DESTINO / "og-marca.jpg", "JPEG", quality=82, optimize=True, progressive=True
     )
