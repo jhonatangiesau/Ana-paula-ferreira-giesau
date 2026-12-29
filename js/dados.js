@@ -55,11 +55,11 @@ window.DADOS = {
   hero: {
     tituloDestaque: "Um espaço seguro",     // 1ª linha, em itálico serifado
     tituloAntes: "para ",                   // 2ª parte: texto normal (mantenha o espaço no fim)
-    tituloCor: "cuidar de você",            // trecho em verde, circulado à mão
-    tituloDepois: " no seu tempo",          // continuação após o trecho em verde
+    tituloCor: "cuidar de você",            // trecho em destaque, circulado à mão
+    tituloDepois: " no seu tempo",          // continuação após o trecho em destaque
     subtitulo: "Psicoterapia com escuta acolhedora, ética e sigilosa. Atendimento presencial em Joinville e Itapoá e online para todo o Brasil.",
     linkSecundario: "Conheça minha abordagem", // link de texto junto do botão (leva para "Minha abordagem")
-    fotoAlt: "Ana Paula Ferreira, psicóloga, com leve sorriso e mão na cintura, em retrato com fundo verde",
+    fotoAlt: "Ana Paula Ferreira, psicóloga, com leve sorriso e mão na cintura, em retrato com fundo vinho",
   },
 
   // Faixa animada abaixo da primeira dobra (separada pelo símbolo Ψ).
@@ -86,7 +86,7 @@ window.DADOS = {
       "Meu trabalho segue a Psicologia Histórico-Cultural, que compreende cada pessoa a partir da sua história, das suas relações e do contexto em que vive. Na terapia, olhamos juntos para o que você sente sem separar isso da vida que você leva.",
       "Aqui você encontra um espaço de escuta atenta, ética e sem julgamentos, para falar com calma, no seu tempo.",
     ],
-    fotoAlt: "Ana Paula Ferreira, psicóloga, sorrindo, com a mão no bolso, em retrato com fundo verde",
+    fotoAlt: "Ana Paula Ferreira, psicóloga, sorrindo, com a mão no bolso, em retrato com fundo vinho",
   },
 
   // Seção "Minha abordagem". RASCUNHO dos textos: revise com a Ana Paula.
@@ -216,7 +216,7 @@ window.DADOS = {
     ],
   },
 
-  // CTA final (bloco verde antes do rodapé)
+  // CTA final (bloco vinho antes do rodapé)
   ctaFinal: {
     rotulo: "Vamos conversar?",
     tituloDestaque: "O primeiro passo",       // em itálico serifado
@@ -234,7 +234,7 @@ window.DADOS = {
     titulo: "",                    // vazio = "Nome · Profissão"
     textura: "pontos",             // fundo: "pontos" | "linhas" | "nenhuma"
     descricao: "Psicóloga com atendimento presencial em Joinville e Itapoá (SC) e online para todo o Brasil. Escuta acolhedora, ética e sigilosa.",
-    imagemCompartilhamento: "assets/img/og-verde.jpg", // 1200×630, aparece ao compartilhar o link
+    imagemCompartilhamento: "assets/img/og-marca.jpg", // 1200×630, aparece ao compartilhar o link
   },
 
 };

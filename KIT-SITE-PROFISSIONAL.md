@@ -327,7 +327,7 @@ Página principal: todas as seções, ícones (SVG) e ligações com os dados.
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#0E7259">
+  <meta name="theme-color" content="#7A2B2D">
 
   <!-- Liga as animações antes da primeira pintura (evita piscar) -->
   <script>document.documentElement.classList.replace('no-js', 'js')</script>
@@ -457,10 +457,10 @@ Página principal: todas as seções, ícones (SVG) e ligações com os dados.
         <div class="hero__midia">
           <div class="hero__quadro">
             <picture>
-              <source type="image/avif" srcset="assets/img/hero-verde-480.avif 480w, assets/img/hero-verde-800.avif 800w, assets/img/hero-verde-1200.avif 1200w, assets/img/hero-verde-1600.avif 1600w" sizes="(min-width: 1100px) 520px, 130vw">
-              <source type="image/webp" srcset="assets/img/hero-verde-480.webp 480w, assets/img/hero-verde-800.webp 800w, assets/img/hero-verde-1200.webp 1200w, assets/img/hero-verde-1600.webp 1600w" sizes="(min-width: 1100px) 520px, 130vw">
-              <img class="hero__foto" src="assets/img/hero-verde-800.webp" width="1200" height="1800"
-                   alt="Ana Paula Ferreira, psicóloga, em retrato de estúdio com fundo verde" data-dado-attr="alt:hero.fotoAlt" fetchpriority="high" data-parallax="0.12" decoding="async">
+              <source type="image/avif" srcset="assets/img/hero-marca-480.avif 480w, assets/img/hero-marca-800.avif 800w, assets/img/hero-marca-1200.avif 1200w, assets/img/hero-marca-1600.avif 1600w" sizes="(min-width: 1100px) 520px, 130vw">
+              <source type="image/webp" srcset="assets/img/hero-marca-480.webp 480w, assets/img/hero-marca-800.webp 800w, assets/img/hero-marca-1200.webp 1200w, assets/img/hero-marca-1600.webp 1600w" sizes="(min-width: 1100px) 520px, 130vw">
+              <img class="hero__foto" src="assets/img/hero-marca-800.webp" width="1200" height="1800"
+                   alt="Ana Paula Ferreira, psicóloga, em retrato de estúdio com fundo vinho" data-dado-attr="alt:hero.fotoAlt" fetchpriority="high" data-parallax="0.12" decoding="async">
             </picture>
           </div>
           <ul class="modal-card absolute z-10 hidden divide-y divide-surface-2 lg:-left-16 lg:bottom-10 lg:block lg:w-72"
@@ -494,7 +494,7 @@ Página principal: todas as seções, ícones (SVG) e ligações com os dados.
     </section>
 
     <!-- ============================ FAIXA ANIMADA (Ψ) ============================ -->
-    <section class="faixa relative overflow-hidden bg-verde-forte py-4 text-white md:py-5" aria-label="Sobre o atendimento" data-faixa>
+    <section class="faixa relative overflow-hidden bg-marca-forte py-4 text-white md:py-5" aria-label="Sobre o atendimento" data-faixa>
       <div class="faixa__janela">
         <div class="faixa__trilha">
           <ul class="faixa__grupo" role="list" data-dado-lista="faixa.itens"><template>
@@ -519,7 +519,7 @@ Página principal: todas as seções, ícones (SVG) e ligações com os dados.
 
         <!-- Rótulo + título -->
         <header class="revela lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:self-end" data-anima>
-          <p class="flex items-center gap-2 text-xs font-medium tracking-[0.16em] text-verde-forte uppercase">
+          <p class="flex items-center gap-2 text-xs font-medium tracking-[0.16em] text-marca-forte uppercase">
             <svg class="h-4 w-3.5" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><use href="#psi"/></svg>
             <span data-dado="sobre.rotulo">Sobre mim</span>
           </p>
@@ -532,17 +532,17 @@ Página principal: todas as seções, ícones (SVG) e ligações com os dados.
         <div class="duo relative mx-auto w-full max-w-[30rem] lg:col-span-5 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:self-center" data-anima>
           <div class="duo__maior cortina">
             <picture>
-              <source type="image/avif" srcset="assets/img/sobre-verde-480.avif 480w, assets/img/sobre-verde-800.avif 800w, assets/img/sobre-verde-1200.avif 1200w, assets/img/sobre-verde-1600.avif 1600w" sizes="(min-width: 480px) 480px, 100vw">
-              <source type="image/webp" srcset="assets/img/sobre-verde-480.webp 480w, assets/img/sobre-verde-800.webp 800w, assets/img/sobre-verde-1200.webp 1200w, assets/img/sobre-verde-1600.webp 1600w" sizes="(min-width: 480px) 480px, 100vw">
-              <img class="duo__img object-top" src="assets/img/sobre-verde-800.webp" width="1200" height="1800"
+              <source type="image/avif" srcset="assets/img/sobre-marca-480.avif 480w, assets/img/sobre-marca-800.avif 800w, assets/img/sobre-marca-1200.avif 1200w, assets/img/sobre-marca-1600.avif 1600w" sizes="(min-width: 480px) 480px, 100vw">
+              <source type="image/webp" srcset="assets/img/sobre-marca-480.webp 480w, assets/img/sobre-marca-800.webp 800w, assets/img/sobre-marca-1200.webp 1200w, assets/img/sobre-marca-1600.webp 1600w" sizes="(min-width: 480px) 480px, 100vw">
+              <img class="duo__img object-top" src="assets/img/sobre-marca-800.webp" width="1200" height="1800"
                    alt="Ana Paula Ferreira, psicóloga, sorrindo, com a mão no bolso" data-dado-attr="alt:sobre.fotoAlt" loading="lazy" decoding="async">
             </picture>
           </div>
           <div class="duo__menor cortina" data-parallax="-0.08">
             <picture>
-              <source type="image/avif" srcset="assets/img/detalhe-01-verde-480.avif 480w, assets/img/detalhe-01-verde-800.avif 800w, assets/img/detalhe-01-verde-1200.avif 1200w, assets/img/detalhe-01-verde-1600.avif 1600w" sizes="220px">
-              <source type="image/webp" srcset="assets/img/detalhe-01-verde-480.webp 480w, assets/img/detalhe-01-verde-800.webp 800w, assets/img/detalhe-01-verde-1200.webp 1200w, assets/img/detalhe-01-verde-1600.webp 1600w" sizes="220px">
-              <img class="duo__img object-[45%_12%]" src="assets/img/detalhe-01-verde-800.webp" width="1200" height="1800"
+              <source type="image/avif" srcset="assets/img/detalhe-01-marca-480.avif 480w, assets/img/detalhe-01-marca-800.avif 800w, assets/img/detalhe-01-marca-1200.avif 1200w, assets/img/detalhe-01-marca-1600.avif 1600w" sizes="220px">
+              <source type="image/webp" srcset="assets/img/detalhe-01-marca-480.webp 480w, assets/img/detalhe-01-marca-800.webp 800w, assets/img/detalhe-01-marca-1200.webp 1200w, assets/img/detalhe-01-marca-1600.webp 1600w" sizes="220px">
+              <img class="duo__img object-[45%_12%]" src="assets/img/detalhe-01-marca-800.webp" width="1200" height="1800"
                    alt="" loading="lazy" decoding="async">
             </picture>
           </div>
@@ -553,11 +553,11 @@ Página principal: todas as seções, ícones (SVG) e ligações com os dados.
               <circle cx="60" cy="60" r="59" fill="#FFFFFF"/>
               <g class="selo__texto">
                 <path id="selo-circulo" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" fill="none"/>
-                <text font-size="7.4" font-weight="500" fill="#16302A" font-family="Lora, serif">
+                <text font-size="7.4" font-weight="500" fill="#33201B" font-family="Lora, serif">
                   <textPath href="#selo-circulo" textLength="280" lengthAdjust="spacing" data-dado="auto.selo">PSICOLOGIA HISTÓRICO-CULTURAL • ADOLESCENTES E ADULTOS • </textPath>
                 </text>
               </g>
-              <use href="#psi" x="47" y="44" width="26" height="32" class="text-verde-forte"/>
+              <use href="#psi" x="47" y="44" width="26" height="32" class="text-marca-forte"/>
             </svg>
           </div>
         </div>
@@ -687,7 +687,7 @@ Página principal: todas as seções, ícones (SVG) e ligações com os dados.
     <section class="px-2 md:px-4" id="como-funciona" aria-labelledby="atendimento-titulo" data-fixar>
       <div class="painel isolate mx-auto max-w-[84rem] overflow-clip rounded-[2rem] md:rounded-[2.75rem]" data-painel>
 
-      <!-- Fundo vivo: luzes verdes (seguem o mouse) + Ψ gigante girando -->
+      <!-- Fundo vivo: luzes quentes (seguem o mouse) + Ψ gigante girando -->
       <div class="painel__fundo" aria-hidden="true">
         <div class="painel__luz painel__luz--1"><span></span></div>
         <div class="painel__luz painel__luz--2"><span></span></div>
@@ -702,7 +702,7 @@ Página principal: todas as seções, ícones (SVG) e ligações com os dados.
           <!-- Título + etapas com trilha de luz -->
           <div class="relative min-w-0 lg:col-span-6 lg:self-center">
             <header class="revela mb-8 md:mb-10" data-anima>
-              <p class="flex items-center gap-2 text-xs font-medium tracking-[0.16em] text-verde-forte uppercase">
+              <p class="flex items-center gap-2 text-xs font-medium tracking-[0.16em] text-marca-forte uppercase">
                 <svg class="h-4 w-3.5" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><use href="#psi"/></svg>
                 <span data-dado="processo.rotulo">Atendimento</span>
               </p>
@@ -780,7 +780,7 @@ Página principal: todas as seções, ícones (SVG) e ligações com os dados.
 
         <!-- Coluna fixa: título + cartão de ajuda -->
         <aside class="revela lg:sticky lg:top-28 lg:col-span-4 lg:self-start" data-anima>
-          <p class="flex items-center gap-2 text-xs font-medium tracking-[0.16em] text-verde-forte uppercase">
+          <p class="flex items-center gap-2 text-xs font-medium tracking-[0.16em] text-marca-forte uppercase">
             <svg class="h-4 w-3.5" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><use href="#psi"/></svg>
             <span data-dado="duvidas.rotulo">Dúvidas</span>
           </p>
@@ -791,8 +791,8 @@ Página principal: todas as seções, ícones (SVG) e ligações com os dados.
             Algumas dúvidas comuns de quem está pensando em começar a terapia.
           </p>
 
-          <div class="mt-10 hidden max-w-[24rem] rounded-[1.75rem] bg-[#E4F0EA] p-7 lg:block">
-            <span class="grid size-11 place-items-center rounded-full bg-white text-verde-forte" aria-hidden="true">
+          <div class="mt-10 hidden max-w-[24rem] rounded-[1.75rem] bg-[#F6E6DC] p-7 lg:block">
+            <span class="grid size-11 place-items-center rounded-full bg-white text-marca-forte" aria-hidden="true">
               <svg class="h-5 w-4" viewBox="0 0 40 48" focusable="false"><use href="#psi"/></svg>
             </span>
             <p class="mt-5 font-serif text-[1.625rem] leading-tight" data-dado="duvidas.ajudaTitulo">Ficou com alguma dúvida?</p>
@@ -818,7 +818,7 @@ Página principal: todas as seções, ícones (SVG) e ligações com os dados.
           </template></ul>
 
           <!-- No celular, o cartão de ajuda vem depois das perguntas -->
-          <div class="mt-10 rounded-[1.75rem] bg-[#E4F0EA] p-7 lg:hidden">
+          <div class="mt-10 rounded-[1.75rem] bg-[#F6E6DC] p-7 lg:hidden">
             <p class="font-serif text-[1.625rem] leading-tight" data-dado="duvidas.ajudaTitulo">Ficou com alguma dúvida?</p>
             <p class="mt-2 text-[0.9375rem] text-muted" data-dado="duvidas.ajudaTexto">Me mande uma mensagem.</p>
             <a class="link-draw mt-3" href="#contato" data-dado="duvidas.ajudaLink" data-dado-attr="href:auto.agendarLink">Falar comigo</a>
@@ -985,19 +985,19 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
   --breakpoint-lg: 68.75rem;
   --breakpoint-xl: 80rem;
 
-  /* Paleta: esmeralda + creme */
-  --color-bg: #FBF9F4;
-  --color-surface: #F3F1E8;
-  --color-surface-2: #E0E1D6;       /* bordas suaves */
-  --color-ink: #17302A;             /* texto principal */
-  --color-muted: #4D5F59;           /* texto secundário */
-  --color-verde: #0E7259;           /* esmeralda da marca: superfícies com texto branco (5,9:1) */
-  --color-verde-texto: #0E7259;     /* destaque nos títulos */
-  --color-verde-botao: #0E7259;
-  --color-verde-forte: #0A5643;     /* links, rótulos, foco e faixa */
-  --color-verde-claro: #A9DDC9;     /* destaque sobre fundos escuros */
-  --color-dark: #0B3429;            /* rodapé */
-  --color-on-dark-muted: #B7CFC6;
+  /* Paleta: vinho terroso + creme */
+  --color-bg: #FCF7F0;
+  --color-surface: #F5ECE2;
+  --color-surface-2: #E9DDD1;       /* bordas suaves */
+  --color-ink: #33201B;             /* texto principal */
+  --color-muted: #6B5650;           /* texto secundário */
+  --color-marca: #7A2B2D;           /* vinho terroso da marca: superfícies com texto branco (9:1) */
+  --color-marca-texto: #7A2B2D;     /* destaque nos títulos */
+  --color-marca-botao: #7A2B2D;
+  --color-marca-forte: #5B1F22;     /* links, rótulos, foco e faixa */
+  --color-marca-claro: #F0C9B8;     /* destaque sobre fundos escuros */
+  --color-dark: #301113;            /* rodapé */
+  --color-on-dark-muted: #DCC3B8;
 
   /* Tipografia */
   --font-sans: "Lora", Georgia, "Times New Roman", serif; /* textos */
@@ -1032,13 +1032,13 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
      da tela, para não brigar com o texto. */
   :root,
   [data-textura="pontos"] {
-    --textura: radial-gradient(circle at center, rgb(20 102 75 / 0.22) 1px, transparent 1.5px);
+    --textura: radial-gradient(circle at center, rgb(91 31 34 / 0.22) 1px, transparent 1.5px);
     --textura-tamanho: 22px 22px;
   }
 
   [data-textura="linhas"] {
     --textura:
-      repeating-linear-gradient(90deg, rgb(22 48 42 / 0.055) 0 1px, transparent 1px 100%);
+      repeating-linear-gradient(90deg, rgb(51 32 27 / 0.055) 0 1px, transparent 1px 100%);
     --textura-tamanho: 7.5rem 100%;
   }
 
@@ -1069,11 +1069,11 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
   }
 
   ::selection {
-    @apply bg-verde-claro text-ink;
+    @apply bg-marca-claro text-ink;
   }
 
   :focus-visible {
-    @apply rounded-[4px] outline-2 outline-offset-[3px] outline-verde-forte;
+    @apply rounded-[4px] outline-2 outline-offset-[3px] outline-marca-forte;
   }
 
   [hidden] {
@@ -1094,11 +1094,11 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
 @layer components {
 
   /* ---- Botão principal ----
-     Pílula verde pastel com uma bolinha verde forte + seta à direita.
+     Pílula na cor da marca com uma bolinha mais escura + seta à direita.
      No hover: a bolinha se expande e preenche o botão, a seta gira de ↗ para →
      e o texto "rola" para cima, trocando por uma cópia branca. */
   .btn-flow {
-    @apply relative isolate inline-flex min-h-12 items-center gap-4 overflow-hidden rounded-full bg-verde-botao
+    @apply relative isolate inline-flex min-h-12 items-center gap-4 overflow-hidden rounded-full bg-marca-botao
            py-1.5 pr-1.5 pl-6 text-[0.9375rem] font-medium whitespace-nowrap text-white no-underline;
   }
 
@@ -1136,7 +1136,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     inset: 0;
     z-index: -1;
     border-radius: 999px;
-    background-color: var(--btn-circulo, var(--color-verde-forte));
+    background-color: var(--btn-circulo, var(--color-marca-forte));
     transition: transform 0.7s var(--ease-soft);
   }
 
@@ -1253,7 +1253,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.08) 60%);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.8),
-      0 14px 34px -18px rgb(10 34 26 / 0.35);
+      0 14px 34px -18px rgb(53 20 15 / 0.35);
     -webkit-backdrop-filter: blur(24px) saturate(170%);
     backdrop-filter: blur(24px) saturate(170%);
   }
@@ -1266,7 +1266,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     }
   }
 
-  .is-floating .marca__apoio { color: var(--color-ink); border-left-color: rgb(22 48 42 / 0.25); }
+  .is-floating .marca__apoio { color: var(--color-ink); border-left-color: rgb(51 32 27 / 0.25); }
 
   /* Celular/tablet: ao rolar, some a barra e fica só o botão ☰ de vidro */
   .topo { pointer-events: none; }
@@ -1298,7 +1298,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
       margin-right: 0;
       border: 1px solid rgb(255 255 255 / 0.6);
       background: linear-gradient(to bottom, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.25));
-      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.85), 0 10px 24px -12px rgb(10 34 26 / 0.45);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.85), 0 10px 24px -12px rgb(53 20 15 / 0.45);
       -webkit-backdrop-filter: blur(18px) saturate(170%);
       backdrop-filter: blur(18px) saturate(170%);
     }
@@ -1355,7 +1355,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
   }
 
   /* ---- Menu desktop ----
-     Entrada em sequência ao carregar + pílula verde que desliza por trás do
+     Entrada em sequência ao carregar + pílula que desliza por trás do
      link sob o mouse (ou da seção atual). A pílula é posicionada pelo JS. */
   .nav-lista {
     position: relative;
@@ -1368,7 +1368,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
 
   .nav-link:hover,
   .nav-link.is-active {
-    @apply text-verde-forte;
+    @apply text-marca-forte;
   }
 
   .nav-indicador {
@@ -1379,7 +1379,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     height: 2.25rem;
     margin-top: -1.125rem;
     border-radius: 999px;
-    background-color: rgb(60 160 128 / 0.22);
+    background-color: rgb(200 120 96 / 0.22);
     opacity: 0;
     pointer-events: none;
     transition:
@@ -1472,7 +1472,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
 
   .menu-panel__link {
     @apply flex items-baseline gap-4 border-b border-surface-2 py-4 font-serif text-[2rem] leading-tight text-ink no-underline
-           transition-[color,padding] duration-300 hover:pl-2 hover:text-verde-forte;
+           transition-[color,padding] duration-300 hover:pl-2 hover:text-marca-forte;
   }
 
   /* Numeração discreta antes de cada link: 01, 02… */
@@ -1482,7 +1482,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.1em;
-    color: var(--color-verde-forte);
+    color: var(--color-marca-forte);
   }
 
   .menu-panel__rodape {
@@ -1505,17 +1505,17 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
      sobre o fundo da página (vidro claro + sombra suave) ---- */
   .modal-card {
     @apply rounded-2xl border border-white/70 bg-white/85 p-2 text-ink;
-    box-shadow: 0 24px 48px -20px rgb(22 48 42 / 0.35), 0 2px 6px rgb(22 48 42 / 0.06);
+    box-shadow: 0 24px 48px -20px rgb(51 32 27 / 0.35), 0 2px 6px rgb(51 32 27 / 0.06);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     backdrop-filter: blur(16px) saturate(140%);
   }
 
   .modal-card__item {
-    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 no-underline transition-colors duration-300 hover:bg-verde/20;
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 no-underline transition-colors duration-300 hover:bg-marca/20;
   }
 
   .modal-card__icon {
-    @apply grid size-9 shrink-0 place-items-center rounded-full bg-verde/35 text-verde-forte;
+    @apply grid size-9 shrink-0 place-items-center rounded-full bg-marca/35 text-marca-forte;
   }
 
   /* ---- Faixa animada com o símbolo Ψ ----
@@ -1571,12 +1571,12 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     letter-spacing: 0;
   }
 
-  /* Ψ em verde, "respirando" devagar */
+  /* Ψ em tom claro, "respirando" devagar */
   .faixa__psi {
     width: clamp(0.875rem, 0.8rem + 0.35vw, 1.125rem);
     height: auto;
     flex-shrink: 0;
-    color: var(--color-verde-claro);
+    color: var(--color-marca-claro);
     animation: psi-respira 5s ease-in-out infinite;
   }
 
@@ -1595,7 +1595,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
 
   .faixa__pausa {
     @apply absolute top-1/2 right-3 grid size-8 -translate-y-1/2 place-items-center rounded-full border border-white/20
-           bg-verde-forte/80 text-white transition-colors duration-300 hover:bg-white/20 md:right-5;
+           bg-marca-forte/80 text-white transition-colors duration-300 hover:bg-white/20 md:right-5;
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
   }
@@ -1610,7 +1610,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
      dá um leve salto e inclina. Usa transições (não loops), então também
      roda com "movimento reduzido". Sem JS, os ícones aparecem prontos. */
   .info-icone__circulo {
-    @apply grid size-14 place-items-center rounded-full bg-[#DCEDE5] text-verde-forte;
+    @apply grid size-14 place-items-center rounded-full bg-[#F5E1D7] text-marca-forte;
     transition:
       background-color 0.4s var(--ease-soft),
       color 0.4s var(--ease-soft),
@@ -1664,7 +1664,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
 
   .info-icone:hover .info-icone__circulo,
   .js [data-anima].is-visible .info-icone:hover .info-icone__circulo {
-    background-color: var(--color-verde-botao);
+    background-color: var(--color-marca-botao);
     color: #FFFFFF;
     transform: translateY(-4px) scale(1);
     transition-delay: 0ms;
@@ -1676,22 +1676,22 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
 
   /* ==== "Atendimento": fundo branco com luzes suaves + cards ligados por luz + foto ==== */
 
-  /* Fundo: luzes verde flutuando (e seguindo o mouse via --mx/--my) + Ψ gigante */
+  /* Fundo: luzes flutuando (e seguindo o mouse via --mx/--my) + Ψ gigante */
   /* Card fixo na tela enquanto as etapas avançam (posição definida pelo JS) */
   .painel.is-fixado {
     position: sticky;
     top: var(--fixar-topo, 6rem);
   }
 
-  /* Card grande da seção: branco → verde-claro, com brilho interno sutil */
+  /* Card grande da seção: branco → marca-claro, com brilho interno sutil */
   .painel {
     position: relative;
     background:
       radial-gradient(120% 80% at 0% 0%, rgb(255 255 255 / 0.85), transparent 55%),
-      linear-gradient(155deg, #FFFFFF 0%, #EEF5F0 50%, #DCEBE3 100%);
+      linear-gradient(155deg, #FFFFFF 0%, #F9EEE7 50%, #F1DDD2 100%);
     box-shadow:
       inset 0 0 0 1px rgb(255 255 255 / 0.7),
-      0 30px 60px -40px rgb(20 102 75 / 0.35);
+      0 30px 60px -40px rgb(91 31 34 / 0.35);
   }
 
   .painel__fundo {
@@ -1716,7 +1716,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     width: 100%;
     height: 100%;
     border-radius: 999px;
-    background: radial-gradient(circle, rgb(60 160 128 / 0.22), rgb(60 160 128 / 0.08) 40%, transparent 66%);
+    background: radial-gradient(circle, rgb(200 120 96 / 0.22), rgb(200 120 96 / 0.08) 40%, transparent 66%);
     animation: luz-flutua 18s ease-in-out infinite alternate;
   }
 
@@ -1830,7 +1830,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     content: "";
     position: absolute;
     inset: -6px;
-    border: 1px solid var(--color-verde);
+    border: 1px solid var(--color-marca);
     border-radius: 999px;
     opacity: 0;
   }
@@ -1842,7 +1842,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     border: 1px solid rgb(255 255 255 / 0.9);
     border-radius: 1.25rem;
     background-color: rgb(255 255 255 / 0.6);
-    box-shadow: 0 10px 28px -24px rgb(22 48 42 / 0.3);
+    box-shadow: 0 10px 28px -24px rgb(51 32 27 / 0.3);
     transition:
       background-color 0.5s var(--ease-soft),
       border-color 0.5s var(--ease-soft),
@@ -1894,7 +1894,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     .passo-item__titulo { font-size: 1.625rem; }
   }
 
-  .passo-item__topo:hover .passo-item__titulo { color: var(--color-verde-forte); }
+  .passo-item__topo:hover .passo-item__titulo { color: var(--color-marca-forte); }
 
   /* Seta (chevron) que gira ao abrir */
   .passo-item__seta {
@@ -1903,7 +1903,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     height: 2rem;
     flex-shrink: 0;
     border-radius: 999px;
-    background-color: rgb(60 160 128 / 0.18);
+    background-color: rgb(200 120 96 / 0.18);
     transition: transform 0.5s var(--ease-soft), background-color 0.4s var(--ease-soft);
   }
 
@@ -1914,8 +1914,8 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     left: 50%;
     width: 0.45rem;
     height: 0.45rem;
-    border-right: 1.5px solid var(--color-verde-forte);
-    border-bottom: 1.5px solid var(--color-verde-forte);
+    border-right: 1.5px solid var(--color-marca-forte);
+    border-bottom: 1.5px solid var(--color-marca-forte);
     transform: translate(-50%, -50%) rotate(45deg);
   }
 
@@ -1955,7 +1955,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     margin-bottom: 1rem;
     overflow: hidden;
     border-radius: 0.875rem;
-    background-color: #0E7259;
+    background-color: #7A2B2D;
   }
 
   .passo-item__foto img {
@@ -1972,24 +1972,24 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
   /* Etapa já alcançada: nó aceso */
   .passo-item.is-aceso .passo-item__no {
     border-color: transparent;
-    background-color: var(--color-verde-botao);
+    background-color: var(--color-marca-botao);
     color: #FFFFFF;
-    box-shadow: 0 0 22px rgb(60 160 128 / 0.55);
+    box-shadow: 0 0 22px rgb(200 120 96 / 0.55);
   }
 
-  .passo-item.is-aceso .passo-item__etapa { color: var(--color-verde-forte); }
+  .passo-item.is-aceso .passo-item__etapa { color: var(--color-marca-forte); }
 
   /* Etapa atual: aberta e em destaque */
   .passo-item.is-atual .passo-item__no::after { animation: pulso 2.4s ease-out infinite; }
 
   .passo-item.is-atual .passo-item__card {
-    border-color: rgb(60 160 128 / 0.6);
+    border-color: rgb(200 120 96 / 0.6);
     background-color: #FFFFFF;
-    box-shadow: 0 24px 50px -28px rgb(20 102 75 / 0.38);
+    box-shadow: 0 24px 50px -28px rgb(91 31 34 / 0.38);
   }
 
   .passo-item.is-atual .passo-item__seta {
-    background-color: rgb(60 160 128 / 0.3);
+    background-color: rgb(200 120 96 / 0.3);
     transform: rotate(180deg);
   }
 
@@ -2011,7 +2011,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     position: absolute;
     width: 2px;
     border-radius: 2px;
-    background-color: rgb(22 48 42 / 0.1);
+    background-color: rgb(51 32 27 / 0.1);
     pointer-events: none;
   }
 
@@ -2019,8 +2019,8 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: linear-gradient(180deg, rgb(60 160 128 / 0.4), var(--color-verde) 55%, var(--color-verde-forte));
-    box-shadow: 0 0 12px rgb(60 160 128 / 0.7);
+    background: linear-gradient(180deg, rgb(200 120 96 / 0.4), var(--color-marca) 55%, var(--color-marca-forte));
+    box-shadow: 0 0 12px rgb(200 120 96 / 0.7);
     transform: scaleY(var(--progresso, 0));
     transform-origin: center top;
   }
@@ -2034,11 +2034,11 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     height: 0.625rem;
     margin: -0.3125rem 0 0 -0.3125rem;
     border-radius: 999px;
-    background-color: var(--color-verde-forte);
+    background-color: var(--color-marca-forte);
     box-shadow:
-      0 0 0 4px rgb(60 160 128 / 0.45),
-      0 0 18px 6px rgb(60 160 128 / 0.8),
-      0 0 40px 12px rgb(60 160 128 / 0.45);
+      0 0 0 4px rgb(200 120 96 / 0.45),
+      0 0 18px 6px rgb(200 120 96 / 0.8),
+      0 0 40px 12px rgb(200 120 96 / 0.45);
     transform: translateY(calc(var(--progresso, 0) * var(--comprimento, 0px)));
     opacity: var(--ponta-visivel, 0);
     transition: opacity 0.4s ease;
@@ -2050,7 +2050,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     height: min(64svh, 32rem);
     overflow: hidden;
     border-radius: 2rem;
-    background-color: #0E7259;
+    background-color: #7A2B2D;
   }
 
   .passos-midia__foto img {
@@ -2074,7 +2074,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     content: "";
     position: absolute;
     inset: 55% 0 0;
-    background: linear-gradient(to bottom, transparent, rgb(10 34 26 / 0.6));
+    background: linear-gradient(to bottom, transparent, rgb(53 20 15 / 0.6));
     pointer-events: none;
   }
 
@@ -2128,19 +2128,19 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     font-family: var(--font-serif);
     font-size: 1.75rem;
     font-style: italic;
-    color: var(--color-verde-claro);
+    color: var(--color-marca-claro);
   }
 
   /* Informações práticas em "pílulas" de vidro */
   .chip {
     @apply inline-flex items-center gap-2.5 rounded-full border border-white bg-white/85 px-4 py-2.5 text-sm text-ink
-           transition-colors duration-300 hover:border-verde;
+           transition-colors duration-300 hover:border-marca;
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
   }
 
   .chip__rotulo {
-    @apply text-[0.6875rem] font-medium tracking-[0.14em] text-verde-forte uppercase;
+    @apply text-[0.6875rem] font-medium tracking-[0.14em] text-marca-forte uppercase;
   }
 
   /* ---- Acordeão de dúvidas ----
@@ -2175,7 +2175,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
 
   .faq-item__botao:hover,
   .faq-item.is-aberto .faq-item__botao {
-    color: var(--color-verde-forte);
+    color: var(--color-marca-forte);
   }
 
   /* "+" que gira e vira "×" */
@@ -2209,12 +2209,12 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
   .faq-item__icone::after { transform: rotate(90deg); }
 
   .faq-item__botao:hover .faq-item__icone {
-    border-color: var(--color-verde);
+    border-color: var(--color-marca);
   }
 
   .faq-item.is-aberto .faq-item__icone {
     border-color: transparent;
-    background-color: var(--color-verde-botao);
+    background-color: var(--color-marca-botao);
     color: #FFFFFF;
     transform: rotate(135deg);
   }
@@ -2280,7 +2280,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     transform: none;
   }
 
-  /* Variante clara do botão (sobre fundo verde forte) */
+  /* Variante clara do botão (sobre fundo escuro) */
   .btn-flow--claro {
     background-color: #FFFFFF;
     color: var(--color-ink);
@@ -2298,9 +2298,9 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
   /* ---- CTA final ---- */
   .cta {
     background:
-      radial-gradient(90% 120% at 100% 0%, rgb(60 160 128 / 0.55), transparent 60%),
-      radial-gradient(80% 100% at 0% 100%, rgb(10 60 44 / 0.55), transparent 60%),
-      linear-gradient(135deg, #0E7259 0%, #0C654F 55%, #0A5643 100%);
+      radial-gradient(90% 120% at 100% 0%, rgb(200 120 96 / 0.55), transparent 60%),
+      radial-gradient(80% 100% at 0% 100%, rgb(67 23 26 / 0.55), transparent 60%),
+      linear-gradient(135deg, #7A2B2D 0%, #6B2528 55%, #5B1F22 100%);
   }
 
   .cta__psi {
@@ -2363,7 +2363,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     font-size: 0.6875rem;
     font-weight: 500;
     letter-spacing: 0.16em;
-    color: var(--color-verde-claro);
+    color: var(--color-marca-claro);
     text-transform: uppercase;
   }
 
@@ -2396,7 +2396,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     transform-origin: left;
   }
 
-  /* Ícones das redes: círculo que enche de verde no hover */
+  /* Ícones das redes: círculo que enche de cor no hover */
   .rede {
     display: grid;
     place-items: center;
@@ -2416,7 +2416,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
 
   .rede:hover {
     border-color: transparent;
-    background-color: var(--color-verde);
+    background-color: var(--color-marca);
     color: #FFFFFF;
     transform: translateY(-3px);
   }
@@ -2435,7 +2435,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
   .politica strong { font-weight: 500; color: var(--color-ink); }
 
   .link {
-    color: var(--color-verde-forte);
+    color: var(--color-marca-forte);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
@@ -2443,7 +2443,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
   /* ---- Selo giratório (Sobre mim): texto circular em volta do Ψ ---- */
   .selo {
     border-radius: 999px;
-    filter: drop-shadow(0 14px 24px rgb(22 48 42 / 0.16));
+    filter: drop-shadow(0 14px 24px rgb(51 32 27 / 0.16));
   }
 
   .selo__texto {
@@ -2518,9 +2518,9 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     width: 3.5rem;
     height: 3.5rem;
     border-radius: 999px;
-    background-color: var(--color-verde-forte);
+    background-color: var(--color-marca-forte);
     color: #FFFFFF;
-    box-shadow: 0 14px 30px -10px rgb(20 102 75 / 0.6);
+    box-shadow: 0 14px 30px -10px rgb(91 31 34 / 0.6);
     transition: transform 0.45s var(--ease-soft), background-color 0.3s ease;
   }
 
@@ -2530,7 +2530,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     content: "";
     position: absolute;
     inset: 0;
-    border: 2px solid var(--color-verde-forte);
+    border: 2px solid var(--color-marca-forte);
     border-radius: 999px;
     opacity: 0;
     animation: wpp-pulso 3.2s ease-out 2s infinite;
@@ -2549,7 +2549,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     font-size: 0.875rem;
     font-weight: 500;
     white-space: nowrap;
-    box-shadow: 0 10px 24px -12px rgb(22 48 42 / 0.35);
+    box-shadow: 0 10px 24px -12px rgb(51 32 27 / 0.35);
     opacity: 0;
     transform: translateX(0.75rem);
     transition: opacity 0.35s var(--ease-soft), transform 0.45s var(--ease-soft);
@@ -2559,7 +2559,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
   .wpp-flutuante:hover .wpp-flutuante__icone,
   .wpp-flutuante:focus-visible .wpp-flutuante__icone {
     transform: scale(1.08) rotate(-8deg);
-    background-color: var(--color-verde-forte);
+    background-color: var(--color-marca-forte);
   }
 
   .wpp-flutuante:hover .wpp-flutuante__rotulo,
@@ -2576,7 +2576,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     isolation: isolate;
     overflow: hidden;
     color: #FFFFFF;
-    background-color: #0C634E;          /* verde do alto da foto */
+    background-color: #672426;          /* cor do alto da foto */
   }
 
   .hero__texto {
@@ -2623,12 +2623,12 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     mask-image: linear-gradient(to bottom, transparent, #000 14%);
   }
 
-  /* Véu verde na base: garante a leitura do texto sobre a foto */
+  /* Véu escuro na base: garante a leitura do texto sobre a foto */
   .hero__quadro::after {
     content: "";
     position: absolute;
     inset: 45% 0 0;
-    background: linear-gradient(to bottom, rgb(8 66 51 / 0), rgb(8 66 51 / 0.88) 46%, #084233);
+    background: linear-gradient(to bottom, rgb(67 23 26 / 0), rgb(67 23 26 / 0.88) 46%, #43171A);
   }
 
   @media (max-width: 68.74rem) {
@@ -2641,7 +2641,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
       color: var(--color-ink);
       font-size: 1.0625rem;
     }
-    .hero .riscado__traco { color: var(--color-verde-claro); stroke-width: 2; }
+    .hero .riscado__traco { color: var(--color-marca-claro); stroke-width: 2; }
     html:not(.is-menu-open) .topo:not(.is-floating) :is(.marca, .marca__apoio) { color: #FFFFFF; }
     html:not(.is-menu-open) .topo:not(.is-floating) .marca__apoio { border-left-color: rgb(255 255 255 / 0.4); }
   }
@@ -2677,7 +2677,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
       width: 100%;
       overflow: hidden;
       border-radius: 15rem 15rem 2rem 2rem; /* janela em arco */
-      background-color: var(--color-verde);
+      background-color: var(--color-marca);
     }
     .hero__quadro::after { content: none; }
     .hero__foto {
@@ -2704,7 +2704,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     stroke-dasharray: 1;
     pointer-events: none;
   }
-  @media (min-width: 68.75rem) { .riscado { color: var(--color-verde-texto); } }
+  @media (min-width: 68.75rem) { .riscado { color: var(--color-marca-texto); } }
 
   /* Entrada da primeira dobra */
   .js .riscado__traco { animation: traco-desenha 1.6s 1.1s var(--ease-soft) both; }
@@ -2728,7 +2728,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     position: absolute;
     inset: 0 0 auto;
     height: 3px;
-    background-color: var(--color-verde);
+    background-color: var(--color-marca);
     transform: scaleX(var(--lido, 0));
     transform-origin: left;
   }
@@ -2774,7 +2774,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     margin-left: auto;
     overflow: hidden;
     border-radius: 1.75rem;
-    background-color: var(--color-verde);
+    background-color: var(--color-marca);
   }
   .duo__menor {
     --atraso: 250ms;
@@ -2786,7 +2786,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     overflow: hidden;
     border: 6px solid var(--color-bg);
     border-radius: 1.75rem;
-    background-color: var(--color-verde);
+    background-color: var(--color-marca);
   }
   .duo__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .js [data-anima] .duo__img { scale: 1.2; transform-origin: 50% 20%; transition: scale 1.8s var(--ease-soft) var(--atraso, 0ms); }
@@ -2801,12 +2801,12 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     padding: 1.125rem 0.5rem 1.25rem;
     border-radius: 1.25rem;
     background-color: #FFFFFF;
-    box-shadow: 0 14px 30px -22px rgb(10 34 26 / 0.45), inset 0 0 0 1px var(--color-surface-2);
+    box-shadow: 0 14px 30px -22px rgb(53 20 15 / 0.45), inset 0 0 0 1px var(--color-surface-2);
     text-align: center;
   }
   .mini-card .info-icone__circulo { width: 2.75rem; height: 2.75rem; }
   .mini-card .info-icone__circulo svg { width: 1.375rem; height: 1.375rem; }
-  .mini-card__rotulo { margin-top: 0.75rem; font-family: var(--font-serif); font-size: 1.125rem; font-style: italic; line-height: 1.1; color: var(--color-verde-forte); }
+  .mini-card__rotulo { margin-top: 0.75rem; font-family: var(--font-serif); font-size: 1.125rem; font-style: italic; line-height: 1.1; color: var(--color-marca-forte); }
   .mini-card__valor { margin-top: 0.4rem; font-size: 0.8125rem; line-height: 1.4; text-wrap: balance; }
   .js [data-anima] .mini-card { opacity: 0; translate: 0 1.5rem; transition: opacity 0.8s ease var(--atraso, 0ms), translate 0.9s var(--ease-soft) var(--atraso, 0ms); }
   .js [data-anima].is-visible .mini-card { opacity: 1; translate: 0 0; }
@@ -2822,7 +2822,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
   [data-acende] .palavra-luz.is-acesa { opacity: 1; }
 
   /* ==== MINHA ABORDAGEM: órbita ==== */
-  .abordagem { background-color: var(--color-verde); }
+  .abordagem { background-color: var(--color-marca); }
 
   .abordagem__corpo { margin-top: 1.5rem; }
 
@@ -2833,7 +2833,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     z-index: 2;
     margin-bottom: 14rem; /* solta a órbita antes de cobrir o último cartão */
     padding-block: 0.75rem 1.25rem;
-    background: linear-gradient(to bottom, var(--color-verde) 92%, rgb(14 114 89 / 0));
+    background: linear-gradient(to bottom, var(--color-marca) 92%, rgb(122 43 45 / 0));
   }
 
   .orbita__svg { display: block; width: min(68vw, 34svh, 22rem); margin-inline: auto; overflow: visible; }
@@ -2861,7 +2861,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
   @keyframes orbita-balanca { from { transform: rotate(-38deg); } to { transform: rotate(38deg); } }
 
   .orbita__planeta {
-    fill: var(--color-verde-claro);
+    fill: var(--color-marca-claro);
     transition: fill 0.6s ease, r 0.6s var(--ease-soft);
   }
 
@@ -2949,7 +2949,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
 
   /* Pular para o conteúdo */
   .skip-link {
-    @apply absolute top-4 left-4 z-[100] -translate-y-[200%] rounded-full bg-verde-forte px-5 py-3 font-medium text-white
+    @apply absolute top-4 left-4 z-[100] -translate-y-[200%] rounded-full bg-marca-forte px-5 py-3 font-medium text-white
            no-underline transition-transform focus:translate-y-0;
   }
 }
@@ -3059,11 +3059,11 @@ window.DADOS = {
   hero: {
     tituloDestaque: "Um espaço seguro",     // 1ª linha, em itálico serifado
     tituloAntes: "para ",                   // 2ª parte: texto normal (mantenha o espaço no fim)
-    tituloCor: "cuidar de você",            // trecho em verde, circulado à mão
-    tituloDepois: " no seu tempo",          // continuação após o trecho em verde
+    tituloCor: "cuidar de você",            // trecho em destaque, circulado à mão
+    tituloDepois: " no seu tempo",          // continuação após o trecho em destaque
     subtitulo: "Psicoterapia com escuta acolhedora, ética e sigilosa. Atendimento presencial em Joinville e Itapoá e online para todo o Brasil.",
     linkSecundario: "Conheça minha abordagem", // link de texto junto do botão (leva para "Minha abordagem")
-    fotoAlt: "Ana Paula Ferreira, psicóloga, com leve sorriso e mão na cintura, em retrato com fundo verde",
+    fotoAlt: "Ana Paula Ferreira, psicóloga, com leve sorriso e mão na cintura, em retrato com fundo vinho",
   },
 
   // Faixa animada abaixo da primeira dobra (separada pelo símbolo Ψ).
@@ -3090,7 +3090,7 @@ window.DADOS = {
       "Meu trabalho segue a Psicologia Histórico-Cultural, que compreende cada pessoa a partir da sua história, das suas relações e do contexto em que vive. Na terapia, olhamos juntos para o que você sente sem separar isso da vida que você leva.",
       "Aqui você encontra um espaço de escuta atenta, ética e sem julgamentos, para falar com calma, no seu tempo.",
     ],
-    fotoAlt: "Ana Paula Ferreira, psicóloga, sorrindo, com a mão no bolso, em retrato com fundo verde",
+    fotoAlt: "Ana Paula Ferreira, psicóloga, sorrindo, com a mão no bolso, em retrato com fundo vinho",
   },
 
   // Seção "Minha abordagem". RASCUNHO dos textos: revise com a Ana Paula.
@@ -3220,7 +3220,7 @@ window.DADOS = {
     ],
   },
 
-  // CTA final (bloco verde antes do rodapé)
+  // CTA final (bloco vinho antes do rodapé)
   ctaFinal: {
     rotulo: "Vamos conversar?",
     tituloDestaque: "O primeiro passo",       // em itálico serifado
@@ -3238,7 +3238,7 @@ window.DADOS = {
     titulo: "",                    // vazio = "Nome · Profissão"
     textura: "pontos",             // fundo: "pontos" | "linhas" | "nenhuma"
     descricao: "Psicóloga com atendimento presencial em Joinville e Itapoá (SC) e online para todo o Brasil. Escuta acolhedora, ética e sigilosa.",
-    imagemCompartilhamento: "assets/img/og-verde.jpg", // 1200×630, aparece ao compartilhar o link
+    imagemCompartilhamento: "assets/img/og-marca.jpg", // 1200×630, aparece ao compartilhar o link
   },
 
 };
@@ -4227,8 +4227,8 @@ Gera, para cada foto (.jpg, .jpeg, .png, .webp), versões AVIF e WebP nas
 larguras 480/800/1200/1600, sem metadados EXIF (que podem conter localização
 GPS). Fotos menores que uma largura NÃO são ampliadas: o arquivo daquela
 largura é gerado no tamanho original (assim todo srcset do site encontra o
-arquivo). Também gera a imagem de compartilhamento og-verde.jpg (1200x630) a
-partir de hero-verde.jpg.
+arquivo). Também gera a imagem de compartilhamento og-marca.jpg (1200x630) a
+partir de hero-marca.jpg.
 
 Uso (na raiz do projeto):  python scripts/imagens.py   (ou npm run imagens)
 Requer: pip install pillow  (Pillow 11+ já lê/grava AVIF)
@@ -4275,7 +4275,7 @@ for foto in sorted(p for p in ORIGEM.iterdir() if p.suffix.lower() in EXTENSOES)
     print(f"ok  {nome}  ({original.width}x{original.height}){aviso}")
 
 # Imagem para compartilhamento (WhatsApp, Instagram, Google): 1200x630
-hero = ORIGEM / "hero-verde.jpg"
+hero = ORIGEM / "hero-marca.jpg"
 if hero.exists():
     im = abrir(hero)
     alvo_w, alvo_h = 1200, 630
@@ -4283,9 +4283,9 @@ if hero.exists():
     im = im.resize((alvo_w, round(im.height * escala)), Image.LANCZOS)
     topo = round(im.height * 0.08)  # enquadra o rosto, próximo ao topo
     im.crop((0, topo, alvo_w, topo + alvo_h)).save(
-        DESTINO / "og-verde.jpg", "JPEG", quality=82, optimize=True, progressive=True
+        DESTINO / "og-marca.jpg", "JPEG", quality=82, optimize=True, progressive=True
     )
-    print("ok  og-verde.jpg (1200x630)")
+    print("ok  og-marca.jpg (1200x630)")
 ```
 
 ### `privacidade.html`
@@ -4304,7 +4304,7 @@ Política de privacidade (LGPD) — rascunho a adaptar.
   <meta name="robots" content="noindex, follow">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#F9F5EC">
+  <meta name="theme-color" content="#FCF7F0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Lora:wght@400;500&display=swap">
@@ -4326,7 +4326,7 @@ Política de privacidade (LGPD) — rascunho a adaptar.
 
   <!-- RASCUNHO: texto geral, revise antes de publicar. -->
   <main class="mx-auto max-w-[48rem] px-4 pt-16 pb-24 sm:px-6" id="conteudo">
-    <p class="text-xs font-medium tracking-[0.16em] text-verde-forte uppercase">LGPD · Lei nº 13.709/2018</p>
+    <p class="text-xs font-medium tracking-[0.16em] text-marca-forte uppercase">LGPD · Lei nº 13.709/2018</p>
     <h1 class="mt-4 text-[clamp(2.25rem,1.6rem+2.6vw,3.5rem)] leading-[1.05] tracking-[-0.02em]"><em>Política</em> de privacidade</h1>
     <p class="mt-4 text-sm text-muted">Última atualização: novembro de 2026.</p>
 
@@ -4440,8 +4440,8 @@ Manifesto (ícones e cores).
   ],
   "start_url": "/",
   "display": "browser",
-  "background_color": "#F9F5EC",
-  "theme_color": "#0E7259"
+  "background_color": "#FCF7F0",
+  "theme_color": "#7A2B2D"
 }
 ```
 

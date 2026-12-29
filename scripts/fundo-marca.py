@@ -1,9 +1,9 @@
 """
-Troca o fundo cinza de estúdio dos retratos pelo verde da marca (#0E7259).
+Troca o fundo cinza de estúdio dos retratos pela cor da marca (#7A2B2D).
 Só o fundo é alterado: pele, cabelo e roupa ficam como na foto original.
 
-Lê  fotos-cliente/<nome>.jpg  e grava  fotos-cliente/<nome>-verde.jpg.
-Uso (na raiz):  python scripts/fundo-verde.py  &&  npm run imagens
+Lê  fotos-cliente/<nome>.jpg  e grava  fotos-cliente/<nome>-marca.jpg.
+Uso (na raiz):  python scripts/fundo-marca.py  &&  npm run imagens
 Requer: pip install pillow numpy scipy
 """
 from pathlib import Path
@@ -12,7 +12,7 @@ from PIL import Image, ImageOps
 from scipy import ndimage as nd
 
 PASTA = Path(__file__).resolve().parent.parent / "fotos-cliente"
-VERDE = np.array([0x0E, 0x72, 0x59], float)
+COR = np.array([0x7A, 0x2B, 0x2D], float)
 # Região do cabelo em cada foto (x0, y0, x1, y1 em pixels). O refino dos fios só
 # age aqui: fora dela, pele e tatuagens nunca são alteradas.
 RETRATOS = {
@@ -26,7 +26,7 @@ for nome, regioes in RETRATOS.items():
     a = np.asarray(im, float)
     borrada = nd.gaussian_filter(a, (2, 2, 0))
     luz = borrada.mean(2)
-    croma = borrada[..., 0] - borrada[..., 2]      # pele e cabelo: vermelho > verde
+    croma = borrada[..., 0] - borrada[..., 2]      # pele e cabelo: vermelho > azul
     fundo = (croma < 6) & (luz > 66)               # cinza neutro/frio e não preto
     fundo = nd.binary_opening(fundo, iterations=3)
     rotulos, _ = nd.label(fundo)
@@ -55,7 +55,7 @@ for nome, regioes in RETRATOS.items():
     m = np.maximum(m, perto * neutro * claro)[..., None]
     y = a.mean(2, keepdims=True)
     # mantém (e acentua um pouco) a luz do estúdio
-    novo = np.clip(VERDE * (0.2 + 0.8 * y / 125), 0, 255)
+    novo = np.clip(COR * (0.2 + 0.8 * y / 125), 0, 255)
     Image.fromarray((a * (1 - m) + novo * m).round().astype("uint8")).save(
-        PASTA / f"{nome}-verde.jpg", quality=93, subsampling=0)
+        PASTA / f"{nome}-marca.jpg", quality=93, subsampling=0)
     print("ok", nome)
