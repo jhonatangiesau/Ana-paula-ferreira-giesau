@@ -364,7 +364,7 @@
       if (cartoes.length) {
         const r = orbita.getBoundingClientRect();
         if (r.top < vh && r.bottom > 0) {
-          const foco = vh * (desktop.matches ? 0.5 : 0.68);
+          const foco = vh * (desktop.matches ? 0.5 : 0.62);
           let melhor = 0;
           let menor = Infinity;
           cartoes.forEach((c, i) => {

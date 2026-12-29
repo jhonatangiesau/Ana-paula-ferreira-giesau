@@ -89,6 +89,6 @@ assets/img/           fotos otimizadas (AVIF/WebP) e imagem de compartilhamento
 fotos-cliente/        fotos originais (não vão para o site)
 scripts/build.mjs     build: grava os dados no HTML e gera dist/
 scripts/imagens.py    otimização das fotos
-scripts/fundo-azul.py  troca o fundo cinza dos retratos pelo azul da marca
+scripts/fundo-verde.py  troca o fundo cinza dos retratos pelo verde da marca
 _headers              cabeçalhos de cache e segurança (Cloudflare)
 ```
