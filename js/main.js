@@ -514,6 +514,7 @@
       passo();
     };
 
+    let livre = false; // true = todas as etapas abertas (ver prepararFixacao)
     let atual = null;
     const ativar = (indice) => {
       if (indice === atual) return;
@@ -521,7 +522,7 @@
       itens.forEach((item, i) => {
         item.classList.toggle('is-aceso', i <= indice);
         item.classList.toggle('is-atual', i === indice);
-        item.querySelector('.passo-item__topo')?.setAttribute('aria-expanded', String(i === indice));
+        item.querySelector('.passo-item__topo')?.setAttribute('aria-expanded', String(livre ? !item.classList.contains('is-fechado') : i === indice));
       });
       fotos.forEach((f, i) => f.classList.toggle('is-ativa', i === indice));
       barras.forEach((b, i) => b.classList.toggle('is-cheio', i <= indice));
@@ -531,10 +532,10 @@
     };
 
     // ---- Fixação: o card fica parado na tela enquanto as etapas avançam ----
-    // Quando o card cabe na tela, a seção ganha uma "pista" de rolagem extra e
-    // o card fica sticky, centralizado. A rolagem dentro dessa pista define a
-    // etapa: 1º terço → etapa 1, 2º → etapa 2, último → etapa 3. Se o card não
-    // couber (telas baixas/celular), usa a posição do bloco na tela.
+    // Em telas grandes, se o card couber, a seção ganha uma "pista" de rolagem
+    // extra e o card fica sticky, centralizado: 1º terço da pista → etapa 1,
+    // 2º → etapa 2, último → etapa 3. No celular, no tablet e em telas baixas
+    // vale o modo livre: tudo aberto, e a rolagem só acende os nós.
     const secao = raiz.closest('[data-fixar]');
     const cartao = secao?.querySelector('[data-painel]');
     let fixado = false;
@@ -543,16 +544,20 @@
 
     const prepararFixacao = () => {
       if (!secao || !cartao) return;
+      raiz.classList.remove('is-livre');
       cartao.classList.remove('is-fixado');
       secao.style.minHeight = '';
       const vh = window.innerHeight;
       const folga = folgaDoHeader();
       // +40px de reserva: a etapa com texto mais longo deixa o card um pouco maior
       const altura = cartao.offsetHeight + 40;
-      fixado = altura + folga <= vh;
+      fixado = window.innerWidth >= 1100 && altura + folga <= vh;
+      livre = !fixado;
+      raiz.classList.toggle('is-livre', livre);
+      atual = null; // reaplica os estados no modo certo
       if (!fixado) return;
       topoFixo = Math.round(folga + (vh - folga - altura) / 2);
-      pista = Math.round(vh * 0.55 * total); // rolagem dedicada às etapas
+      pista = Math.round(vh * 0.95 * total); // quase uma tela de rolagem por etapa: dá tempo de ler
       cartao.style.setProperty('--fixar-topo', `${topoFixo}px`);
       cartao.classList.add('is-fixado');
       secao.style.minHeight = `${altura + pista}px`;
@@ -562,13 +567,18 @@
     const atualizar = () => {
       const vh = window.innerHeight;
       let progresso;
+      let indice = null;
       if (fixado) {
         progresso = (topoFixo - secao.getBoundingClientRect().top) / pista;
       } else {
-        const topo = caixa.getBoundingClientRect().top;
-        progresso = (vh * 0.7 - topo) / (vh * 0.8);
-        const fimDaPagina = window.scrollY + vh >= document.documentElement.scrollHeight - 4;
-        if (fimDaPagina && topo < vh) progresso = 1;
+        // Linha de leitura a 60% da tela: acende cada nó quando ele passa por ela
+        const linha = vh * 0.6;
+        const t = trilha.getBoundingClientRect();
+        progresso = (linha - t.top) / t.height;
+        indice = Math.max(0, itens.filter((item) => {
+          const no = item.querySelector('.passo-item__no').getBoundingClientRect();
+          return no.top + no.height / 2 <= linha;
+        }).length - 1);
       }
       progresso = Math.min(1, Math.max(0, progresso));
       trilha.style.setProperty('--progresso', progresso.toFixed(4));
@@ -577,11 +587,17 @@
       // Depois de um clique, a rolagem só volta a mandar após ~80px de movimento
       if (travadoEm !== null && Math.abs(window.scrollY - travadoEm) < 80) return;
       travadoEm = null;
-      ativar(Math.min(total - 1, Math.floor(progresso * total)));
+      ativar(indice ?? Math.min(total - 1, Math.floor(progresso * total)));
     };
 
     itens.forEach((item, i) => {
       item.querySelector('.passo-item__topo')?.addEventListener('click', () => {
+        if (livre) {
+          const fechado = item.classList.toggle('is-fechado');
+          item.querySelector('.passo-item__topo').setAttribute('aria-expanded', String(!fechado));
+          acompanharAnimacao();
+          return;
+        }
         travadoEm = window.scrollY;
         ativar(i);
       });

@@ -995,7 +995,8 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
   --color-marca-texto: #7A2B2D;     /* destaque nos títulos */
   --color-marca-botao: #7A2B2D;
   --color-marca-forte: #5B1F22;     /* links, rótulos, foco e faixa */
-  --pintura: url("../assets/img/textura.webp") 0 0 / 45rem;  /* fundo pintado à mão */
+  --linho: url("../assets/img/linho.webp") 0 0 / 120px;      /* trama fina das áreas em vinho */
+  --ondas: url("../assets/img/ondas.svg");                   /* linhas orgânicas concêntricas */
   --color-marca-claro: #F0C9B8;     /* destaque sobre fundos escuros */
   --color-dark: #301113;            /* rodapé */
   --color-on-dark-muted: #DCC3B8;
@@ -2002,6 +2003,19 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     transition-delay: 0.15s;
   }
 
+  /* Modo livre (celular, tablet e telas baixas): todas as etapas abertas para ler
+     com calma; a rolagem só acende os nós. Tocar no título fecha/abre. */
+  .js .is-livre .passo-item__corpo { grid-template-rows: 1fr; }
+  .js .is-livre .passo-item__interno > * { opacity: 1; transform: none; }
+  .is-livre .passo-item__seta { transform: rotate(180deg); }
+  .is-livre .passo-item__card { background-color: rgb(255 255 255 / 0.82); }
+  .js .is-livre .passo-item.is-fechado .passo-item__corpo { grid-template-rows: 0fr; }
+  .js .is-livre .passo-item.is-fechado .passo-item__interno > * { opacity: 0; }
+  .is-livre .passo-item.is-fechado .passo-item__seta { transform: none; }
+  @media (min-width: 64rem) {
+    .is-livre .passos-midia { position: sticky; top: 6rem; align-self: start; }
+  }
+
   @keyframes pulso {
     0%   { transform: scale(0.92); opacity: 0.7; }
     100% { transform: scale(1.6); opacity: 0; }
@@ -2299,7 +2313,8 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
   /* ---- CTA final ---- */
   .cta {
     background:
-      var(--pintura),
+      var(--linho),
+      var(--ondas) 50% 45% / 84rem no-repeat,
       radial-gradient(90% 120% at 100% 0%, rgb(200 120 96 / 0.55), transparent 60%),
       radial-gradient(80% 100% at 0% 100%, rgb(67 23 26 / 0.55), transparent 60%),
       linear-gradient(135deg, #7A2B2D 0%, #6B2528 55%, #5B1F22 100%);
@@ -2361,7 +2376,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
   }
 
   /* ---- Rodapé ---- */
-  .rodape { background: linear-gradient(rgb(48 17 19 / 0.5), rgb(48 17 19 / 0.5)), var(--pintura), var(--color-dark); }
+  .rodape { background: linear-gradient(rgb(48 17 19 / 0.5), rgb(48 17 19 / 0.5)), var(--linho), var(--ondas) calc(100% + 30rem) 40% / 72rem no-repeat, var(--color-dark); }
 
   .rodape__titulo {
     font-size: 0.6875rem;
@@ -2580,7 +2595,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     isolation: isolate;
     overflow: hidden;
     color: #FFFFFF;
-    background: var(--pintura), #4C1B1D;          /* cor do alto da foto */
+    background: var(--linho), #4C1B1D;          /* cor do alto da foto */
   }
 
   .hero__texto {
@@ -2840,7 +2855,9 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     background:
       radial-gradient(70rem 34rem at 78% 0%, rgb(255 190 150 / 0.13), transparent 70%),
       linear-gradient(to bottom, transparent 55%, rgb(48 17 19 / 0.28)),
-      var(--pintura),
+      var(--linho),
+      var(--ondas) calc(100% + 30rem) -34rem / 72rem no-repeat,
+      var(--ondas) -38rem calc(100% + 34rem) / 72rem no-repeat,
       var(--color-marca);
   }
 
@@ -2860,7 +2877,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     position: absolute;
     inset: -1rem -50vw 0;
     z-index: -1;
-    background: var(--pintura), var(--color-marca);
+    background: var(--linho), var(--color-marca);
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 86%, transparent);
     mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 86%, transparent);
   }
@@ -3910,6 +3927,7 @@ Preenchimento dos dados, header/menus, faixa, animações ao rolar, rolagem suav
       passo();
     };
 
+    let livre = false; // true = todas as etapas abertas (ver prepararFixacao)
     let atual = null;
     const ativar = (indice) => {
       if (indice === atual) return;
@@ -3917,7 +3935,7 @@ Preenchimento dos dados, header/menus, faixa, animações ao rolar, rolagem suav
       itens.forEach((item, i) => {
         item.classList.toggle('is-aceso', i <= indice);
         item.classList.toggle('is-atual', i === indice);
-        item.querySelector('.passo-item__topo')?.setAttribute('aria-expanded', String(i === indice));
+        item.querySelector('.passo-item__topo')?.setAttribute('aria-expanded', String(livre ? !item.classList.contains('is-fechado') : i === indice));
       });
       fotos.forEach((f, i) => f.classList.toggle('is-ativa', i === indice));
       barras.forEach((b, i) => b.classList.toggle('is-cheio', i <= indice));
@@ -3927,10 +3945,10 @@ Preenchimento dos dados, header/menus, faixa, animações ao rolar, rolagem suav
     };
 
     // ---- Fixação: o card fica parado na tela enquanto as etapas avançam ----
-    // Quando o card cabe na tela, a seção ganha uma "pista" de rolagem extra e
-    // o card fica sticky, centralizado. A rolagem dentro dessa pista define a
-    // etapa: 1º terço → etapa 1, 2º → etapa 2, último → etapa 3. Se o card não
-    // couber (telas baixas/celular), usa a posição do bloco na tela.
+    // Em telas grandes, se o card couber, a seção ganha uma "pista" de rolagem
+    // extra e o card fica sticky, centralizado: 1º terço da pista → etapa 1,
+    // 2º → etapa 2, último → etapa 3. No celular, no tablet e em telas baixas
+    // vale o modo livre: tudo aberto, e a rolagem só acende os nós.
     const secao = raiz.closest('[data-fixar]');
     const cartao = secao?.querySelector('[data-painel]');
     let fixado = false;
@@ -3939,16 +3957,20 @@ Preenchimento dos dados, header/menus, faixa, animações ao rolar, rolagem suav
 
     const prepararFixacao = () => {
       if (!secao || !cartao) return;
+      raiz.classList.remove('is-livre');
       cartao.classList.remove('is-fixado');
       secao.style.minHeight = '';
       const vh = window.innerHeight;
       const folga = folgaDoHeader();
       // +40px de reserva: a etapa com texto mais longo deixa o card um pouco maior
       const altura = cartao.offsetHeight + 40;
-      fixado = altura + folga <= vh;
+      fixado = window.innerWidth >= 1100 && altura + folga <= vh;
+      livre = !fixado;
+      raiz.classList.toggle('is-livre', livre);
+      atual = null; // reaplica os estados no modo certo
       if (!fixado) return;
       topoFixo = Math.round(folga + (vh - folga - altura) / 2);
-      pista = Math.round(vh * 0.55 * total); // rolagem dedicada às etapas
+      pista = Math.round(vh * 0.95 * total); // quase uma tela de rolagem por etapa: dá tempo de ler
       cartao.style.setProperty('--fixar-topo', `${topoFixo}px`);
       cartao.classList.add('is-fixado');
       secao.style.minHeight = `${altura + pista}px`;
@@ -3958,13 +3980,18 @@ Preenchimento dos dados, header/menus, faixa, animações ao rolar, rolagem suav
     const atualizar = () => {
       const vh = window.innerHeight;
       let progresso;
+      let indice = null;
       if (fixado) {
         progresso = (topoFixo - secao.getBoundingClientRect().top) / pista;
       } else {
-        const topo = caixa.getBoundingClientRect().top;
-        progresso = (vh * 0.7 - topo) / (vh * 0.8);
-        const fimDaPagina = window.scrollY + vh >= document.documentElement.scrollHeight - 4;
-        if (fimDaPagina && topo < vh) progresso = 1;
+        // Linha de leitura a 60% da tela: acende cada nó quando ele passa por ela
+        const linha = vh * 0.6;
+        const t = trilha.getBoundingClientRect();
+        progresso = (linha - t.top) / t.height;
+        indice = Math.max(0, itens.filter((item) => {
+          const no = item.querySelector('.passo-item__no').getBoundingClientRect();
+          return no.top + no.height / 2 <= linha;
+        }).length - 1);
       }
       progresso = Math.min(1, Math.max(0, progresso));
       trilha.style.setProperty('--progresso', progresso.toFixed(4));
@@ -3973,11 +4000,17 @@ Preenchimento dos dados, header/menus, faixa, animações ao rolar, rolagem suav
       // Depois de um clique, a rolagem só volta a mandar após ~80px de movimento
       if (travadoEm !== null && Math.abs(window.scrollY - travadoEm) < 80) return;
       travadoEm = null;
-      ativar(Math.min(total - 1, Math.floor(progresso * total)));
+      ativar(indice ?? Math.min(total - 1, Math.floor(progresso * total)));
     };
 
     itens.forEach((item, i) => {
       item.querySelector('.passo-item__topo')?.addEventListener('click', () => {
+        if (livre) {
+          const fechado = item.classList.toggle('is-fechado');
+          item.querySelector('.passo-item__topo').setAttribute('aria-expanded', String(!fechado));
+          acompanharAnimacao();
+          return;
+        }
         travadoEm = window.scrollY;
         ativar(i);
       });

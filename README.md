@@ -89,7 +89,7 @@ assets/img/           fotos otimizadas (AVIF/WebP) e imagem de compartilhamento
 fotos-cliente/        fotos originais (não vão para o site)
 scripts/build.mjs     build: grava os dados no HTML e gera dist/
 scripts/imagens.py    otimização das fotos
-scripts/textura.py  gera a textura de fundo das seções escuras
+scripts/textura.py  gera o linho e as ondas das áreas em vinho
 scripts/fundo-marca.py  troca o fundo cinza dos retratos pela cor da marca
 _headers              cabeçalhos de cache e segurança (Cloudflare)
 ```

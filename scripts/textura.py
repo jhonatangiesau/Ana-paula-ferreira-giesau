@@ -1,7 +1,9 @@
 """
-Textura de fundo de estúdio pintado à mão (nuvens de tinta + pinceladas).
-Usada por fundo-marca.py nos retratos e, rodando este arquivo, gera a versão
-que se repete sem emenda nas seções escuras do site: assets/img/textura.webp
+Textura delicada das áreas em vinho: trama fina de linho + linhas orgânicas
+concêntricas (ondas na água / anéis de uma árvore: a história em volta da pessoa).
+
+- fundo-marca.py usa aneis() e nuvens() atrás dos retratos
+- rodando este arquivo, gera assets/img/linho.webp e assets/img/ondas.svg
 
 Uso (na raiz):  python scripts/textura.py
 """
@@ -10,42 +12,66 @@ import numpy as np
 from PIL import Image
 
 
-def _ruido(h, w, corte, semente, esticar=1.0, angulo=0.0):
-    """Ruído suave e periódico. corte = tamanho das manchas, em fração da largura."""
-    fy = np.fft.fftfreq(h)[:, None] * h
-    fx = np.fft.rfftfreq(w)[None, :] * w
-    k = h / w
-    u = (fx * np.cos(angulo) + fy / k * np.sin(angulo)) * esticar
-    v = -fx * np.sin(angulo) + fy / k * np.cos(angulo)
-    filtro = np.exp(-0.5 * (u * u + v * v) * (corte * 2.2) ** 2)
-    bruto = np.random.default_rng(semente).standard_normal((h, w))
-    n = np.fft.irfft2(np.fft.rfft2(bruto) * filtro, s=(h, w))
-    n -= n.mean()
-    return n / n.std()
+def aneis(quantos=16, pontos=90, passo=1.0, semente=4):
+    """Curvas fechadas em torno de (0, 0); o desenho muda aos poucos de uma para outra."""
+    rng = np.random.default_rng(semente)
+    ang = np.linspace(0, 2 * np.pi, pontos, endpoint=False)
+    ondas = [(k, a, rng.uniform(0, 6.28), rng.uniform(-0.09, 0.09))
+             for k, a in ((1, 0.05), (2, 0.075), (3, 0.05), (5, 0.018))]
+    curvas = []
+    for i in range(1, quantos + 1):
+        raio = passo * i * (1 + 0.012 * i)
+        r = raio * (1 + sum(a * np.sin(k * ang + f + giro * i) for k, a, f, giro in ondas))
+        curvas.append(np.c_[r * np.cos(ang), r * np.sin(ang)])
+    return curvas
 
 
-def pintura(h, w, semente=7):
-    """Mapa com média 0 e desvio próximo de 1: claro > 0, escuro < 0."""
-    nuvens = _ruido(h, w, 0.13, semente) + 0.7 * _ruido(h, w, 0.055, semente + 1)
-    pincel = sum(_ruido(h, w, 0.016, semente + 2 + i, esticar=3.6, angulo=a)
-                 for i, a in enumerate((0.5, 1.15, 2.2, 2.75)))
-    # as pinceladas aparecem mais em algumas áreas do que em outras
-    presenca = np.clip(0.65 + 0.4 * _ruido(h, w, 0.09, semente + 9), 0.1, 1.5)
-    t = 0.8 * nuvens + 0.26 * pincel * presenca
-    return np.clip(t / t.std(), -2.6, 2.6)
+def nuvens(h, w, semente=7):
+    """Variação de luz muito ampla e suave, média 0 e desvio 1."""
+    pequeno = np.random.default_rng(semente).standard_normal((7, 5))
+    m = np.asarray(Image.fromarray(pequeno).resize((w, h), Image.BICUBIC), float)
+    return (m - m.mean()) / m.std()
+
+
+def linho(n=240, semente=5):
+    """Trama fina e irregular que se repete sem emenda."""
+    rng = np.random.default_rng(semente)
+
+    def fios():
+        bruto = rng.standard_normal((n, n))
+        f = np.fft.fft2(bruto)
+        fy = np.abs(np.fft.fftfreq(n))[:, None]
+        fx = np.abs(np.fft.fftfreq(n))[None, :]
+        # fios longos no eixo x, finos no eixo y
+        g = np.fft.ifft2(f * np.exp(-(fx / 0.012) ** 2) * np.exp(-((fy - 0.24) / 0.10) ** 2)).real
+        return g / g.std()
+
+    t = fios() + fios().T
+    return t / t.std()
 
 
 if __name__ == "__main__":
-    n = 400  # pequena de propósito: o navegador amplia e suaviza
-    t = pintura(n, n, 21)
-    # claros viram branco translúcido e escuros viram preto translúcido:
-    # funciona sobre qualquer cor de fundo
-    alfa = np.where(t > 0, t * 0.036, -t * 0.12)
-    img = np.zeros((n, n, 4), "uint8")
-    img[..., :3] = np.where(t > 0, 255, 0)[..., None]
-    img[..., :3][t > 0] = (255, 214, 190)
-    img[..., :3][t <= 0] = (24, 4, 6)
-    img[..., 3] = (np.clip(alfa, 0, 0.4) * 255).round()
-    destino = Path(__file__).resolve().parent.parent / "assets/img/textura.webp"
-    Image.fromarray(img, "RGBA").save(destino, quality=40, alpha_quality=100, method=6)
-    print(f"ok  textura.webp ({destino.stat().st_size // 1024} KB)")
+    pasta = Path(__file__).resolve().parent.parent / "assets/img"
+    t = np.clip(linho(), -2.5, 2.5)
+    img = np.zeros((*t.shape, 4), "uint8")
+    img[..., :3] = np.where(t[..., None] > 0, (255, 222, 205), (30, 6, 8))
+    img[..., 3] = (np.where(t > 0, t * 0.022, -t * 0.05) * 255).round()
+    Image.fromarray(img, "RGBA").save(pasta / "linho.webp", quality=30, alpha_quality=30, method=6)
+
+    def caminho(c):
+        # curva suave (Catmull-Rom → Bézier)
+        n = len(c)
+        d = f"M{c[0][0]:.0f} {c[0][1]:.0f}"
+        for i in range(n):
+            p0, p1, p2, p3 = c[i - 1], c[i], c[(i + 1) % n], c[(i + 2) % n]
+            a, b = p1 + (p2 - p0) / 6, p2 - (p3 - p1) / 6
+            d += f"C{a[0]:.0f} {a[1]:.0f} {b[0]:.0f} {b[1]:.0f} {p2[0]:.0f} {p2[1]:.0f}"
+        return d + "Z"
+
+    curvas = aneis(17, 22, 46)
+    linhas = "".join(f'<path d="{caminho(c)}" opacity="{1 - 0.045 * i:.2f}"/>' for i, c in enumerate(curvas))
+    (pasta / "ondas.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1000 -1000 2000 2000" width="2000" height="2000">'
+        f'<g fill="none" stroke="#F6CDBB" stroke-opacity=".2" stroke-width="1.6">{linhas}</g></svg>\n')
+    for f in ("linho.webp", "ondas.svg"):
+        print(f"ok  {f} ({(pasta / f).stat().st_size / 1024:.0f} KB)")
