@@ -594,8 +594,19 @@
       requestAnimationFrame(() => { agendado = false; atualizar(); medir(); });
     }, { passive: true });
     const recalcular = () => { prepararFixacao(); medir(); atualizar(); medir(); };
-    window.addEventListener('resize', recalcular);
+    // No celular, a barra do navegador que aparece e some também dispara "resize":
+    // só recalcula quando a largura muda ou a altura muda bastante (evita pulos)
+    let largura = window.innerWidth;
+    let alturaTela = window.innerHeight;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === largura && Math.abs(window.innerHeight - alturaTela) < 140) { medir(); return; }
+      largura = window.innerWidth;
+      alturaTela = window.innerHeight;
+      recalcular();
+    });
     window.addEventListener('load', recalcular);
+    // A altura do texto só é definitiva com as fontes carregadas e a 1ª etapa aberta
+    document.fonts?.ready.then(() => setTimeout(recalcular, 700));
     atualizar();   // abre a 1ª etapa (define a altura real do card)
     recalcular();
 

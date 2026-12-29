@@ -457,8 +457,8 @@ Página principal: todas as seções, ícones (SVG) e ligações com os dados.
         <div class="hero__midia">
           <div class="hero__quadro">
             <picture>
-              <source type="image/avif" srcset="assets/img/hero-marca-480.avif 480w, assets/img/hero-marca-800.avif 800w, assets/img/hero-marca-1200.avif 1200w, assets/img/hero-marca-1600.avif 1600w" sizes="(min-width: 1100px) 520px, 130vw">
-              <source type="image/webp" srcset="assets/img/hero-marca-480.webp 480w, assets/img/hero-marca-800.webp 800w, assets/img/hero-marca-1200.webp 1200w, assets/img/hero-marca-1600.webp 1600w" sizes="(min-width: 1100px) 520px, 130vw">
+              <source type="image/avif" srcset="assets/img/hero-marca-480.avif 480w, assets/img/hero-marca-800.avif 800w, assets/img/hero-marca-1200.avif 1200w, assets/img/hero-marca-1600.avif 1600w" sizes="(min-width: 1100px) 520px, 110vw">
+              <source type="image/webp" srcset="assets/img/hero-marca-480.webp 480w, assets/img/hero-marca-800.webp 800w, assets/img/hero-marca-1200.webp 1200w, assets/img/hero-marca-1600.webp 1600w" sizes="(min-width: 1100px) 520px, 110vw">
               <img class="hero__foto" src="assets/img/hero-marca-800.webp" width="1200" height="1800"
                    alt="Ana Paula Ferreira, psicóloga, em retrato de estúdio com fundo vinho" data-dado-attr="alt:hero.fotoAlt" fetchpriority="high" data-parallax="0.12" decoding="async">
             </picture>
@@ -995,6 +995,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
   --color-marca-texto: #7A2B2D;     /* destaque nos títulos */
   --color-marca-botao: #7A2B2D;
   --color-marca-forte: #5B1F22;     /* links, rótulos, foco e faixa */
+  --pintura: url("../assets/img/textura.webp") 0 0 / 45rem;  /* fundo pintado à mão */
   --color-marca-claro: #F0C9B8;     /* destaque sobre fundos escuros */
   --color-dark: #301113;            /* rodapé */
   --color-on-dark-muted: #DCC3B8;
@@ -2298,6 +2299,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
   /* ---- CTA final ---- */
   .cta {
     background:
+      var(--pintura),
       radial-gradient(90% 120% at 100% 0%, rgb(200 120 96 / 0.55), transparent 60%),
       radial-gradient(80% 100% at 0% 100%, rgb(67 23 26 / 0.55), transparent 60%),
       linear-gradient(135deg, #7A2B2D 0%, #6B2528 55%, #5B1F22 100%);
@@ -2359,6 +2361,8 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
   }
 
   /* ---- Rodapé ---- */
+  .rodape { background: linear-gradient(rgb(48 17 19 / 0.5), rgb(48 17 19 / 0.5)), var(--pintura), var(--color-dark); }
+
   .rodape__titulo {
     font-size: 0.6875rem;
     font-weight: 500;
@@ -2576,17 +2580,16 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     isolation: isolate;
     overflow: hidden;
     color: #FFFFFF;
-    background-color: #672426;          /* cor do alto da foto */
+    background: var(--pintura), #4C1B1D;          /* cor do alto da foto */
   }
 
   .hero__texto {
     position: relative;
     z-index: 2;
     display: flex;
-    min-height: max(44rem, calc(100svh - 3.25rem)); /* deixa a faixa aparecer */
     flex-direction: column;
-    justify-content: space-between;
-    padding: 6.75rem 1.5rem 2.25rem;
+    align-items: center;
+    padding: 5.75rem 1.5rem 2.75rem;
   }
 
   .hero__titulo {
@@ -2597,7 +2600,6 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     text-align: center;
   }
 
-  .hero__base { width: 100%; max-width: 32rem; margin-inline: auto; }
   .hero__sub { font-size: 1rem; line-height: 1.6; text-align: center; text-wrap: balance; }
 
   .hero__acoes {
@@ -2608,27 +2610,39 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     margin-top: 1.75rem;
   }
 
+  /* Celular e tablet: o título reserva a altura da 1ª tela, a foto aparece
+     inteira entre ele e o botão, e o texto vem logo abaixo do botão */
+  @media (max-width: 68.74rem) {
+    .hero__titulo { min-height: max(26.5rem, calc(100svh - 5.75rem - 3.75rem - 1.25rem)); }
+    .hero__base, .hero__acoes { display: contents; }
+    .hero__acoes > * { animation: sobe 0.9s 0.8s var(--ease-soft) both; }
+    .hero__acoes > .btn-flow { order: 1; max-width: 28rem; }
+    .hero__sub { order: 2; max-width: 30rem; margin-top: 2rem; }
+    .hero__acoes > .link-draw { order: 3; margin-top: 1.25rem; }
+  }
+
   .hero__midia,
   .hero__quadro { position: absolute; inset: 0; }
 
   .hero__foto {
     position: absolute;
-    top: 11rem;
+    top: 10.5rem;
     left: 50%;
-    width: max(118%, 58svh);
+    width: max(100%, 52svh);
     max-width: none;
     height: auto;
-    margin-left: calc(max(118%, 58svh) / -2);
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%);
-    mask-image: linear-gradient(to bottom, transparent, #000 14%);
+    margin-left: calc(max(100%, 52svh) / -2);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent 99%);
+    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent 99%);
   }
 
   /* Véu escuro na base: garante a leitura do texto sobre a foto */
   .hero__quadro::after {
     content: "";
     position: absolute;
-    inset: 45% 0 0;
-    background: linear-gradient(to bottom, rgb(67 23 26 / 0), rgb(67 23 26 / 0.88) 46%, #43171A);
+    inset: auto 0 0;
+    height: 22rem;
+    background: linear-gradient(to bottom, rgb(48 17 19 / 0), rgb(48 17 19 / 0.82) 55%, #301113);
   }
 
   @media (max-width: 68.74rem) {
@@ -2648,7 +2662,6 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
 
   @media (min-width: 48rem) and (max-width: 68.74rem) {
     .hero__titulo { max-width: 34rem; }
-    .hero__foto { width: 100%; margin-left: -50%; }
   }
 
   @media (min-width: 68.75rem) {
@@ -2822,7 +2835,14 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
   [data-acende] .palavra-luz.is-acesa { opacity: 1; }
 
   /* ==== MINHA ABORDAGEM: órbita ==== */
-  .abordagem { background-color: var(--color-marca); }
+  .abordagem {
+    overflow: clip;
+    background:
+      radial-gradient(70rem 34rem at 78% 0%, rgb(255 190 150 / 0.13), transparent 70%),
+      linear-gradient(to bottom, transparent 55%, rgb(48 17 19 / 0.28)),
+      var(--pintura),
+      var(--color-marca);
+  }
 
   .abordagem__corpo { margin-top: 1.5rem; }
 
@@ -2833,7 +2853,16 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
     z-index: 2;
     margin-bottom: 14rem; /* solta a órbita antes de cobrir o último cartão */
     padding-block: 0.75rem 1.25rem;
-    background: linear-gradient(to bottom, var(--color-marca) 92%, rgb(122 43 45 / 0));
+  }
+  /* Fundo da órbita: mesma pintura, de ponta a ponta do painel, sumindo embaixo */
+  .orbita::before {
+    content: "";
+    position: absolute;
+    inset: -1rem -50vw 0;
+    z-index: -1;
+    background: var(--pintura), var(--color-marca);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 86%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 86%, transparent);
   }
 
   .orbita__svg { display: block; width: min(68vw, 34svh, 22rem); margin-inline: auto; overflow: visible; }
@@ -2922,6 +2951,7 @@ Fonte do CSS (Tailwind v4): tokens, componentes e animações. Gera `css/style.c
       gap: 5rem;
       margin-top: 4rem;
     }
+    .orbita::before { content: none; }
     .orbita { top: max(5.5rem, calc(50svh - 15rem)); align-self: start; margin: 0; padding: 0; background: none; }
     .orbita__svg { width: min(100%, 31rem, calc(100svh - 8rem)); }
     .orbita-cartoes { gap: 1.5rem; margin: 0; }
@@ -3960,8 +3990,19 @@ Preenchimento dos dados, header/menus, faixa, animações ao rolar, rolagem suav
       requestAnimationFrame(() => { agendado = false; atualizar(); medir(); });
     }, { passive: true });
     const recalcular = () => { prepararFixacao(); medir(); atualizar(); medir(); };
-    window.addEventListener('resize', recalcular);
+    // No celular, a barra do navegador que aparece e some também dispara "resize":
+    // só recalcula quando a largura muda ou a altura muda bastante (evita pulos)
+    let largura = window.innerWidth;
+    let alturaTela = window.innerHeight;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === largura && Math.abs(window.innerHeight - alturaTela) < 140) { medir(); return; }
+      largura = window.innerWidth;
+      alturaTela = window.innerHeight;
+      recalcular();
+    });
     window.addEventListener('load', recalcular);
+    // A altura do texto só é definitiva com as fontes carregadas e a 1ª etapa aberta
+    document.fonts?.ready.then(() => setTimeout(recalcular, 700));
     atualizar();   // abre a 1ª etapa (define a altura real do card)
     recalcular();
 

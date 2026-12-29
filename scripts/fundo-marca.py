@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageOps
 from scipy import ndimage as nd
+from textura import pintura
 
 PASTA = Path(__file__).resolve().parent.parent / "fotos-cliente"
 COR = np.array([0x7A, 0x2B, 0x2D], float)
@@ -44,6 +45,8 @@ for nome, regioes in RETRATOS.items():
     # vãos entre as mechas
     vaos_fios = np.isin(rotulos, np.where(areas > 400)[0]) & cabelo & nd.binary_dilation(mascara, iterations=140)
     mascara |= vaos_fios
+    if nome == "hero":
+        mascara[:260, 2330:] = True                # canto do estúdio, sem ninguém
     m = nd.gaussian_filter(mascara.astype(float), 3)
     # contorno: o cinza que sobra entre os fios também é recolorido, na medida
     # em que cada ponto se parece com o fundo (neutro e claro)
@@ -54,8 +57,19 @@ for nome, regioes in RETRATOS.items():
     claro = np.clip((y1 - 52) / 38, 0, 1)
     m = np.maximum(m, perto * neutro * claro)[..., None]
     y = a.mean(2, keepdims=True)
-    # mantém (e acentua um pouco) a luz do estúdio
-    novo = np.clip(COR * (0.2 + 0.8 * y / 125), 0, 255)
+    # mantém a luz do estúdio (sem o ruído fino) e soma profundidade: foco de luz
+    # atrás dela, bordas mais escuras, pintura à mão e um grão leve de foto
+    alt, larg = y.shape[:2]
+    yy, xx = np.mgrid[0:alt, 0:larg]
+    foco = np.exp(-(((xx / larg - 0.56) / 0.42) ** 2 + ((yy / alt - 0.3) / 0.34) ** 2))
+    tinta = nd.zoom(pintura(alt // 2, larg // 2, 11), 2, order=1)
+    tinta = np.pad(tinta, ((0, alt - tinta.shape[0]), (0, larg - tinta.shape[1])), mode="edge")
+    luz_fundo = 0.2 + 0.8 * y[..., 0] / 125
+    forca = luz_fundo * (0.62 + 0.42 * foco) * (1 + 0.085 * tinta)
+    forca += np.random.default_rng(5).normal(0, 0.018, forca.shape)
+    # claros puxam para o terracota, sombras para o vinho fechado
+    quente = np.clip((forca - 0.85) * 1.1, -0.35, 0.5)[..., None]
+    novo = np.clip(COR * forca[..., None] * (1 + quente * np.array([0.0, 0.42, 0.24])), 0, 255)
     Image.fromarray((a * (1 - m) + novo * m).round().astype("uint8")).save(
         PASTA / f"{nome}-marca.jpg", quality=93, subsampling=0)
     print("ok", nome)
